@@ -27,7 +27,8 @@ jobs:
         run: |
           npm install
           npm run build
-
+          mkdir -p www
+          if [ ! -f www/index.html ] && [ -f index.html ]; then cp index.html www/index.html && ([ -f manifest.json ] && cp manifest.json www/ || true) && ([ -f sw.js ] && cp sw.js www/ || true); fi
       - name: Add Android Platform & Build Debug APK
         run: |
           npx cap add android
