@@ -8480,10 +8480,9 @@
       const res = await fetch(url);
       const data = await res.json();
       if (data && Array.isArray(data.accounts)) {
-        const localAccs = loadCustomAccounts();
-        const mergedAccs = [...localAccs];
-        data.accounts.forEach(ra => { if (ra.account && !mergedAccs.some(la => la.account === ra.account)) mergedAccs.push(ra); });
-        persistCustomAccounts(mergedAccs);
+        try {
+          localStorage.setItem(ACCOUNTS_STORAGE_KEY, JSON.stringify(data.accounts));
+        } catch (_) {}
       }
       updateDriveBadge('Đã đồng bộ tài khoản');
       if (!silent) showToast('Đã tải danh sách tài khoản từ Google Drive');
@@ -8655,6 +8654,10 @@
       } catch (_) {}
       enterProjectsDashboard();
     } else {
+      const hasDrive = !!(localStorage.getItem(DRIVE_URL_KEY) || '').trim();
+      errEl.textContent = hasDrive
+        ? 'Số tài khoản hoặc mật khẩu không chính xác.'
+        : 'Không tìm thấy tài khoản trên máy này. Nếu dùng tài khoản mới tạo từ máy Admin, hãy bấm "Kết nối đồng bộ Google Drive" bên dưới trước.';
       errEl.classList.remove('hidden');
     }
   });
