@@ -496,6 +496,9 @@
       <button id="btnOpenPdfModal" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-semibold text-white shadow-sm">
         <i data-lucide="file-down" class="w-3.5 h-3.5"></i><span>PDF</span>
       </button>
+      <button id="btnOpenExcelModal" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/40 text-xs font-semibold text-emerald-300 shadow-sm">
+        <i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i><span>Bóc cánh</span>
+      </button>
       <button id="btnTogglePanel" title="Thư viện & Thuộc tính" class="lg:hidden p-1.5 rounded-md bg-slate-800 border border-slate-700 text-sky-400">
         <i data-lucide="panel-right" class="w-4 h-4"></i>
       </button>
@@ -610,6 +613,30 @@
           <i data-lucide="plus-square" class="w-4 h-4"></i>
           <span>Tạo Module Tủ Bếp Tùy Chỉnh (mm)</span>
         </button>
+
+        <!-- Quick Handle Preset for placing modules -->
+        <div class="bg-slate-800/70 border border-slate-700/80 rounded-xl p-2.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-sky-300">Tay nắm mặc định khi đặt tủ</span>
+            <button id="btnApplyHandleAllCabs" type="button" title="Áp dụng kiểu tay nắm này cho toàn bộ tủ đã vẽ" class="px-2 py-0.5 rounded bg-sky-600/25 hover:bg-sky-600/40 border border-sky-500/40 text-[10px] font-semibold text-sky-300">Áp dụng hết</button>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+            <select id="libDefaultHandleType" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-white">
+              <option value="standard">Mặc định</option>
+              <option value="cnc_glass">CNC cánh kính</option>
+              <option value="c_glass">Chữ C cánh kính (22mm)</option>
+              <option value="bevel_wood">Âm vát cánh gỗ (+Xà 25mm)</option>
+              <option value="bar">Tay nắm thanh</option>
+            </select>
+            <select id="libDefaultHandleLen" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-white">
+              <option value="auto">Tự động (16-60cm)</option>
+              <option value="160">16 cm</option>
+              <option value="180">18 cm</option>
+              <option value="320">32 cm</option>
+              <option value="600">60 cm</option>
+            </select>
+          </div>
+        </div>
 
         <!-- Library Modules -->
         <div>
@@ -1022,7 +1049,7 @@
             <input id="cabCornerFillerW" type="number" value="50" min="18" max="150" class="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 mono text-white" />
           </div>
         </div>
-        <div>
+        <div id="cabDoorTypeWrap">
           <label class="text-slate-400 block mb-1">Phụ kiện / Kiểu cánh</label>
           <select id="cabDoorType" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
             <option value="1-left">Cánh mở đơn (Trái)</option>
@@ -1071,6 +1098,36 @@
         <div id="cabGlassFrameWrap" class="hidden">
           <label class="text-slate-400 block mb-1">Viền bao cánh hở (mm)</label>
           <input id="cabGlassFrameW" type="number" value="45" min="15" max="150" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 mono text-white" />
+        </div>
+        <div>
+          <label class="text-slate-400 block mb-1">Kiểu tay nắm</label>
+          <select id="cabHandleType" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
+            <option value="standard">Mặc định</option>
+            <option value="cnc_glass">Tay nắm CNC cánh kính</option>
+            <option value="c_glass">Tay nắm chữ C cánh kính (22mm)</option>
+            <option value="bevel_wood">Tay nắm âm vát cánh gỗ (+Ốp xà)</option>
+            <option value="bar">Tay nắm thanh (16/18/32/60cm)</option>
+          </select>
+        </div>
+        <div id="cabWoodRailWrap" class="hidden grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-slate-400 block mb-1">Cao xà tủ dưới (mm)</label>
+            <input id="cabWoodRailH" type="number" value="74" min="25" max="120" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 mono text-white" />
+          </div>
+          <div>
+            <label class="text-slate-400 block mb-1">Cao xà ngăn kéo (mm)</label>
+            <input id="cabDrawerRailH" type="number" value="60" min="25" max="120" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 mono text-white" />
+          </div>
+        </div>
+        <div>
+          <label class="text-slate-400 block mb-1">Cỡ tay nắm</label>
+          <select id="cabHandleLen" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
+            <option value="auto">Tự động theo cánh (16/18/32/60cm)</option>
+            <option value="160">16 cm (160 mm)</option>
+            <option value="180">18 cm (180 mm)</option>
+            <option value="320">32 cm (320 mm)</option>
+            <option value="600">60 cm (600 mm)</option>
+          </select>
         </div>
       </div>
       <div class="px-4 py-3 border-t border-slate-800 flex justify-end gap-2 shrink-0">
@@ -1254,6 +1311,39 @@
           <label class="text-slate-400 block mb-1">Địa chỉ công trình</label>
           <input id="pdfAddress" type="text" value="Hà Nội" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
         </div>
+        <div class="sm:col-span-2 mt-1 pt-2.5 border-t border-slate-800 space-y-2">
+          <label class="flex items-center gap-2 text-emerald-300 font-semibold cursor-pointer">
+            <input id="pdfIncludeBom" type="checkbox" checked class="rounded border-slate-600 bg-slate-950 text-emerald-500" />
+            <span>Gộp Bảng Bóc Cánh &amp; Vật Tư vào trang cuối cùng</span>
+          </label>
+          <div id="pdfBomFields" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div>
+              <label class="text-slate-400 block mb-1">Chất liệu cánh</label>
+              <select id="pdfDoorMaterial" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white">
+                <option value="Chốt sau">Chốt sau</option>
+                <option value="MDF lõi xanh phủ Acrylic bóng gương">Acrylic bóng gương</option>
+                <option value="MDF lõi xanh phủ Melamine">Melamine MDF lõi xanh</option>
+                <option value="MDF lõi xanh phủ Laminate">Laminate MDF lõi xanh</option>
+                <option value="Gỗ MDF sơn Inchem / 2K">Sơn Inchem / 2K</option>
+                <option value="Cánh kính khung nhôm">Cánh kính khung nhôm</option>
+                <option value="Nhựa Picomat">Nhựa Picomat</option>
+                <option value="Gỗ tự nhiên">Gỗ tự nhiên</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-slate-400 block mb-1">Mã màu cánh</label>
+              <input id="pdfDoorColor" type="text" placeholder="Chốt sau (hoặc nhập mã)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white" />
+            </div>
+            <div>
+              <label class="text-slate-400 block mb-1">Khe hở cánh</label>
+              <select id="pdfDoorGap" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white">
+                <option value="2">2 mm (Tiêu chuẩn)</option>
+                <option value="3">3 mm</option>
+                <option value="0">0 mm (Phủ bì)</option>
+              </select>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="px-4 py-3 border-t border-white/10 flex flex-wrap justify-end gap-2">
         <button id="btnCancelPdfModal" class="px-3 py-1.5 rounded-xl bg-white/10 text-slate-200 text-xs ios-btn">Hủy</button>
@@ -1262,6 +1352,71 @@
         </button>
         <button id="btnGeneratePdf" class="px-4 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold flex items-center gap-1.5 ios-btn">
           <i data-lucide="download" class="w-3.5 h-3.5"></i><span>Tạo &amp; Tải PDF</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXCEL (BÓC CÁNH & VẬT TƯ) EXPORT MODAL -->
+  <div id="excelModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
+      <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+          <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-400"></i>
+          <span>Xuất Bảng Bóc Cánh &amp; Vật Tư (PDF)</span>
+        </h3>
+        <button id="btnCloseExcelModal" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <div class="sm:col-span-2">
+          <label class="text-slate-300 font-medium block mb-1">Chất liệu cánh tủ</label>
+          <select id="excelDoorMaterial" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
+            <option value="Chốt sau">Chốt sau (chưa chọn chất liệu)</option>
+            <option value="MDF lõi xanh phủ Acrylic bóng gương">MDF lõi xanh phủ Acrylic bóng gương</option>
+            <option value="MDF lõi xanh phủ Melamine">MDF lõi xanh phủ Melamine</option>
+            <option value="MDF lõi xanh phủ Laminate">MDF lõi xanh phủ Laminate</option>
+            <option value="Gỗ MDF sơn Inchem / 2K">Gỗ MDF sơn Inchem / 2K</option>
+            <option value="Cánh kính khung nhôm">Cánh kính khung nhôm</option>
+            <option value="Nhựa Picomat">Nhựa Picomat</option>
+            <option value="Gỗ tự nhiên">Gỗ tự nhiên</option>
+            <option value="__custom__">Tùy chọn khác (tự nhập)...</option>
+          </select>
+          <input id="excelDoorMaterialCustom" type="text" placeholder="Nhập chất liệu cánh tùy chọn..." class="hidden mt-2 w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="text-slate-300 font-medium block mb-1">Mã màu cánh</label>
+          <div class="flex gap-2">
+            <input id="excelDoorColor" type="text" placeholder="VD: An Cường MS 442 EV (để trống = Chốt sau)" class="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
+            <button type="button" id="btnExcelColorLater" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 whitespace-nowrap">Chốt sau</button>
+          </div>
+        </div>
+        <div>
+          <label class="text-slate-300 font-medium block mb-1">Chất liệu &amp; màu thùng tủ</label>
+          <input id="excelCarcassMaterial" type="text" value="MDF chống ẩm Melamine — Chốt sau" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
+        </div>
+        <div>
+          <label class="text-slate-300 font-medium block mb-1">Khe hở kỹ thuật cánh (mm)</label>
+          <select id="excelDoorGap" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
+            <option value="2">2 mm (Tiêu chuẩn trừ hở 2mm)</option>
+            <option value="3">3 mm (Trừ hở 3mm)</option>
+            <option value="0">0 mm (Kích thước phủ bì module)</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="text-slate-300 font-medium block mb-1">Ghi chú xuất file (tùy chọn)</label>
+          <input id="excelNote" type="text" placeholder="VD: Cánh không tay nắm vát 45°, bản lề giảm chấn..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white" />
+        </div>
+      </div>
+      <div class="px-4 py-3 border-t border-slate-800 flex flex-wrap items-center justify-end gap-2">
+        <button id="btnCancelExcelModal" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium">Hủy</button>
+        <button id="btnExportExcelDownload" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300 text-xs font-medium flex items-center gap-1.5 ios-btn">
+          <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i><span>.XLSX</span>
+        </button>
+        <button id="btnExportBomPdfDrive" class="px-3.5 py-1.5 rounded-xl bg-sky-600/25 hover:bg-sky-600/40 border border-sky-500/40 text-sky-300 text-xs font-semibold flex items-center gap-1.5 ios-btn">
+          <i data-lucide="share-2" class="w-3.5 h-3.5"></i><span>Chia sẻ / Lên Drive</span>
+        </button>
+        <button id="btnExportBomPdfDownload" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 ios-btn">
+          <i data-lucide="file-down" class="w-3.5 h-3.5"></i><span>Xuất PDF Bóc Cánh</span>
         </button>
       </div>
     </div>
@@ -1594,7 +1749,7 @@
     { id: 'mod_upper', name: 'Module Tủ Treo', sub: '1/2/3 cánh • Tay nâng Blum • Cánh lật • Vách chung', category: 'upper', w: 800, d: 350, h: 700, legH: 0, doorH: 700, elevFromFloor: 1460, doorType: '2-door', faceStyle: 'solid' },
     { id: 'mod_corner_u', name: 'Module Tủ Góc Treo', sub: 'Góc chữ L trên Trái / Phải • Đợt & Phào', category: 'corner_l_upper', w: 900, d: 350, h: 700, legH: 0, doorH: 700, elevFromFloor: 1460, shelves: 1, cornerSide: 'left', cornerDoorW: 450, cornerFillerW: 50, doorType: '1-left', faceStyle: 'solid' },
     { id: 'mod_top', name: 'Module Tủ Kịch Trần', sub: 'Ngồi trên nóc Tủ trên & Tủ đứng (2160mm) • Sâu 600mm', category: 'top', w: 800, d: 600, h: 450, legH: 0, doorH: 450, elevFromFloor: 2160, doorType: '2-door', faceStyle: 'solid' },
-    { id: 'mod_fridge_cab', name: 'Module Tủ Lạnh', sub: 'Đáy 1870 • Cao bằng Tủ đứng 2160 • Ốp vách xuống sàn', category: 'fridge_cab', w: 960, d: 600, h: 290, legH: 0, doorH: 290, elevFromFloor: 1870, doorType: '2-door', faceStyle: 'solid' },
+    { id: 'mod_fridge_cab', name: 'Module Tủ Lạnh', sub: 'Đáy 1870 • Cao bằng Tủ đứng 2160 • Ốp vách xuống sàn', category: 'fridge_cab', w: 960, d: 600, h: 290, legH: 0, doorH: 290, elevFromFloor: 1870, doorType: 'flip-1', faceStyle: 'solid' },
     { id: 'mod_tall', name: 'Module Tủ Đứng (Tủ Kho)', sub: '1/2 cánh • Cánh kéo đồ khô • Cao 2160mm', category: 'tall', w: 600, d: 600, h: 2160, legH: 100, doorH: 2060, doorType: '1-right', faceStyle: 'solid' },
     { id: 'mod_app', name: 'Module Tủ Thiết Bị', sub: 'Lò nướng 600 • Lò vi sóng 390 • Cánh trên bằng nóc', category: 'appliance_tower', w: 600, d: 600, h: 2160, legH: 100, doorH: 2060, appMode: 'both', appBotH: 300, appBotDoor: 'drawer-1', appBotShelves: 0, appTopDoor: '2-door', appTopShelves: 1, doorType: '2-door', faceStyle: 'solid' }
   ];
@@ -2182,6 +2337,128 @@
   }
 
   // ==================== TRANSFORM OPERATIONS ====================
+
+  function getCabinetLateralMargins(ent) {
+    if (!ent || ent.type !== 'cabinet') return { left: 0, right: 0 };
+    const fSide = ent.fillerSide || 'none';
+    const fW = ent.fillerW || 35;
+    const offL = (fSide === 'left' || fSide === 'both') ? fW : 0;
+    const offR = (fSide === 'right' || fSide === 'both') ? fW : 0;
+    const spSide = ent.sidePanelSide || 'none';
+    const spType = ent.sidePanelType || 'glass';
+    const spTh = spType === 'glass' ? 5 : (ent.sidePanelThick || 18);
+    const spL = (spSide === 'left' || spSide === 'both') ? spTh : 0;
+    const spR = (spSide === 'right' || spSide === 'both') ? spTh : 0;
+    return { left: offL + spL, right: offR + spR };
+  }
+
+  function autoFitCabinetInBoundedGap(cab) {
+    if (!cab || cab.type !== 'cabinet' || cab.fromSurvey || cab.isSample) return false;
+    const isUpperTier = (cat) => cat === 'upper' || cat === 'corner_l_upper';
+    const isTopTier = (cat) => cat === 'top';
+    const tierOf = (cat) => isTopTier(cat) ? 'top' : (isUpperTier(cat) ? 'upper' : 'floor');
+    const cTier = tierOf(cab.category);
+
+    const ang = (cab.angle || 0) * Math.PI / 180;
+    const ux = Math.cos(ang), uy = Math.sin(ang);
+    const nx = -uy, ny = ux;
+    const cPts = getRectCorners(cab);
+    const cTs = cPts.map(p => p.x * ux + p.y * uy);
+    const cNs = cPts.map(p => p.x * nx + p.y * ny);
+    const cMinT = Math.min(...cTs), cMaxT = Math.max(...cTs);
+    const cMinN = Math.min(...cNs), cMaxN = Math.max(...cNs);
+
+    const normA = (a) => ((a % 360) + 360) % 360;
+    const angDiff = (a, b) => { const d = Math.abs(normA(a) - normA(b)); return Math.min(d, 360 - d); };
+
+    const spans = [];
+    for (const other of state.entities) {
+      if (other === cab || other.isFrame || other.isFrameTitle || other.isSample) continue;
+      if (other.elevWallId) continue;
+      let isBlocker = false;
+      if (other.type === 'cabinet') {
+        if (other.zone && cab.zone && other.zone !== cab.zone) continue;
+        const isTallB = other.category === 'tall' || other.category === 'appliance_tower' || other.category === 'fridge_cab';
+        if (tierOf(other.category) === cTier || isTallB) isBlocker = true;
+      } else if (other.type === 'kitchen_item' && other.subtype === 'fridge') {
+        isBlocker = true;
+      } else if (other.type === 'rect' && (other.layer === 'Tuong' || other.layer === 'KienTruc' || /tường|cột|hộp/i.test(other.name || ''))) {
+        // Ignore the back wall parallel to the cabinet itself if it's behind the cabinet
+        if (angDiff(other.angle || 0, cab.angle || 0) < 15 && other.w > 700) isBlocker = false;
+        else isBlocker = true;
+      }
+      if (!isBlocker) continue;
+
+      const oPts = getRectCorners(other);
+      const oNs = oPts.map(p => p.x * nx + p.y * ny);
+      const oMinN = Math.min(...oNs), oMaxN = Math.max(...oNs);
+      // Must share depth band with the cabinet (with 40mm tolerance)
+      if (oMaxN <= cMinN + 40 || oMinN >= cMaxN - 40) continue;
+
+      const oTs = oPts.map(p => p.x * ux + p.y * uy);
+      let sMinT = Math.min(...oTs), sMaxT = Math.max(...oTs);
+      if (other.type === 'cabinet') {
+        const om = getCabinetLateralMargins(other);
+        const oAng = (other.angle || 0) * Math.PI / 180;
+        const dot = Math.cos(oAng) * ux + Math.sin(oAng) * uy;
+        if (dot >= 0) { sMinT -= om.left; sMaxT += om.right; }
+        else { sMinT -= om.right; sMaxT += om.left; }
+      }
+      spans.push({ minT: sMinT, maxT: sMaxT });
+    }
+    if (spans.length === 0) return false;
+
+    const cMidT = (cMinT + cMaxT) / 2;
+    let leftBound = -Infinity, rightBound = Infinity;
+    for (const s of spans) {
+      if (s.maxT <= cMidT + cab.w * 0.35 && s.maxT > leftBound) leftBound = s.maxT;
+      if (s.minT >= cMidT - cab.w * 0.35 && s.minT < rightBound) rightBound = s.minT;
+    }
+
+    let changed = false;
+    const oldW = cab.w;
+    const cm = getCabinetLateralMargins(cab);
+    if (isFinite(leftBound) && isFinite(rightBound) && (rightBound - leftBound - cm.left - cm.right) > 120) {
+      const availW = Math.round((rightBound - leftBound) - (cm.left + cm.right));
+      // Co nhỏ nếu to hơn khoảng trống, hoặc kéo giãn nếu nhỏ hơn trong phạm vi <= 100mm
+      if (availW < oldW || (availW > oldW && (availW - oldW) <= 100)) {
+        const shiftT = (leftBound + cm.left) - cMinT;
+        cab.x += shiftT * ux;
+        cab.y += shiftT * uy;
+        cab.w = availW;
+        if (cab.isSharedCarcass && Array.isArray(cab.bays) && cab.bays.length > 0) {
+          const divT = cab.divThick || 20;
+          const n = cab.bays.length;
+          const oldClear = cab.bays.reduce((s, b) => s + Math.max(40, b.clearW || 400), 0);
+          const newClear = Math.max(40 * n, availW - (n + 1) * divT);
+          let used = 0;
+          cab.bays.forEach((b, idx) => {
+            const cw = (idx === n - 1)
+              ? Math.max(40, newClear - used)
+              : Math.max(40, Math.round((Math.max(40, b.clearW || 400) / Math.max(1, oldClear)) * newClear));
+            used += cw;
+            b.clearW = cw;
+          });
+        }
+        changed = true;
+      }
+    } else if (isFinite(rightBound) && rightBound < cMaxT - 2 && rightBound - cMinT >= 120) {
+      cab.w = Math.round(rightBound - cMinT);
+      changed = true;
+    } else if (isFinite(leftBound) && leftBound > cMinT + 2 && cMaxT - leftBound >= 120) {
+      const shiftT = leftBound - cMinT;
+      cab.x += shiftT * ux;
+      cab.y += shiftT * uy;
+      cab.w = Math.round(cMaxT - leftBound);
+      changed = true;
+    }
+
+    if (changed && cab.w < 500 && ['2-door', '3-left-pair', '3-right-pair'].includes(cab.doorType)) {
+      cab.doorType = isFinite(leftBound) ? '1-left' : '1-right';
+    }
+    return changed;
+  }
+
   function translateEntity(ent, dx, dy) {
     const c = JSON.parse(JSON.stringify(ent));
     if (c.type === 'line' || c.type === 'dim') {
@@ -2634,6 +2911,13 @@
           c.moveTo(p3.x, p3.y); c.lineTo(p2.x, p2.y);
           if (!ent._mergePlinthLeft) { c.moveTo(p0.x, p0.y); c.lineTo(p3.x, p3.y); }
           if (!ent._mergePlinthRight) { c.moveTo(p1.x, p1.y); c.lineTo(p2.x, p2.y); }
+          if (ent._plinthJointRight && !c._pdfBlack && sc > 0.12) {
+            c.stroke();
+            c.save(); c.fillStyle = '#fbbf24'; c.font = '600 9px Inter, sans-serif'; c.textAlign = 'center';
+            c.fillText('Nối phào', p1.x, p1.y + 11);
+            c.restore();
+            c.beginPath();
+          }
           c.stroke();
         } else {
           drawLocalBox(30, 0, 36, legH, false);
@@ -2641,9 +2925,20 @@
         }
       }
 
-      // Upper/Top Cabinet: Phào nóc at top edge
+      // Upper/Top Cabinet: Phào nóc at top edge (nối liền tối đa 2400/3000mm, tự nối tại giao điểm module)
       if (topTrimH > 0) {
-        drawLocalBox(0, H - topTrimH, W, topTrimH, false);
+        const t0 = localToScreen(0, H - topTrimH), t1 = localToScreen(W, H - topTrimH), t2 = localToScreen(W, H), t3 = localToScreen(0, H);
+        c.beginPath();
+        c.moveTo(t0.x, t0.y); c.lineTo(t1.x, t1.y);
+        c.moveTo(t3.x, t3.y); c.lineTo(t2.x, t2.y);
+        if (!ent._mergeTopTrimLeft) { c.moveTo(t0.x, t0.y); c.lineTo(t3.x, t3.y); }
+        if (!ent._mergeTopTrimRight) { c.moveTo(t1.x, t1.y); c.lineTo(t2.x, t2.y); }
+        c.stroke();
+        if (ent._topTrimJointRight && !c._pdfBlack && sc > 0.12) {
+          c.save(); c.fillStyle = '#fbbf24'; c.font = '600 9px Inter, sans-serif'; c.textAlign = 'center';
+          c.fillText('Nối phào', t2.x, t2.y - 4);
+          c.restore();
+        }
       }
 
 
@@ -2655,7 +2950,14 @@
       const hoodHt = ent.hoodType || 't-shape';
       const defaultHoodFaceH = hoodHt === 'angled' ? Math.min(doorH - 80, 380) : 60;
       const hoodCanopyH = isHoodElev ? Math.min(Math.max(40, doorH - 60), Math.max(35, ent.hoodFaceH || defaultHoodFaceH)) : 0;
-      const dTop = (isUpperOrTop || ent.category === 'appliance_tower') ? (H - topTrimH) : (legH + doorH);
+      const _stH = (ent.category === 'base' || ent.category === 'corner_l') ? (ent.stoneThick !== undefined ? ent.stoneThick : 20) : 0;
+      const _stLip = _stH > 0 ? Math.max(0, ent.stoneLip !== undefined ? ent.stoneLip : 20) : 0;
+      const isBevelWoodCab = (ent.handleType || 'standard') === 'bevel_wood' && ent.faceStyle !== 'glass';
+      const _rawDTop = (isUpperOrTop || ent.category === 'appliance_tower') ? (H - topTrimH) : (legH + doorH);
+      const dTop = (isBevelWoodCab && (ent.category === 'base' || ent.category === 'corner_l') && !state.showCarcassOnly && (ent.doorType || '2-door') !== 'no-door')
+        ? Math.min(_rawDTop, Math.max(legH + 80, H - _stLip - 25))
+        : _rawDTop;
+      const _effDoorSpan = Math.max(40, dTop - legH);
       const dBotFull = isUpperOrTop ? (dTop - doorH) : legH;
       const dBot = dBotFull + hoodCanopyH;
       const effDoorH = Math.max(40, dTop - dBot);
@@ -2663,19 +2965,153 @@
       const dt = ent.doorType || '2-door';
       const stretcherH = Math.min(boxH * 0.4, ent.stretcherH || 74);
       const isGlass = ent.faceStyle === 'glass';
+      const hType = ent.handleType || 'standard';
+      const isCncGlassHandle = hType === 'cnc_glass';
+      const isCGlassHandle = hType === 'c_glass';
+      const isBevelWoodHandle = hType === 'bevel_wood';
+      const isBarHandle = hType === 'bar';
+      const drawWoodRailBand = (lx0, lx1, ly0, ly1, mergeL, mergeR, jointR) => {
+        if (!isBevelWoodHandle || isGlass || state.showCarcassOnly || dt === 'no-door') return;
+        const xL = mergeL ? (lx0 - 2) : lx0;
+        const xR = mergeR ? (lx1 + 2) : lx1;
+        const p0 = localToScreen(xL, ly0), p1 = localToScreen(xR, ly0), p2 = localToScreen(xR, ly1), p3 = localToScreen(xL, ly1);
+        c.save();
+        c.fillStyle = c._pdfBlack ? '#fef08a' : 'rgba(250, 204, 21, 0.85)';
+        c.strokeStyle = c._pdfBlack ? '#000000' : '#eab308';
+        c.lineWidth = 1;
+        c.beginPath(); c.moveTo(p0.x, p0.y); c.lineTo(p1.x, p1.y); c.lineTo(p2.x, p2.y); c.lineTo(p3.x, p3.y); c.closePath();
+        c.fill();
+        c.beginPath();
+        c.moveTo(p0.x, p0.y); c.lineTo(p1.x, p1.y);
+        c.moveTo(p3.x, p3.y); c.lineTo(p2.x, p2.y);
+        if (!mergeL) { c.moveTo(p0.x, p0.y); c.lineTo(p3.x, p3.y); }
+        if (!mergeR) { c.moveTo(p1.x, p1.y); c.lineTo(p2.x, p2.y); }
+        c.stroke();
+        if (jointR && !c._pdfBlack && sc > 0.12) {
+          c.fillStyle = '#fde047'; c.font = '600 8px Inter, sans-serif'; c.textAlign = 'center';
+          c.fillText('Nối xà', p1.x, p1.y - 3);
+        }
+        c.restore();
+      };
+      const pickStdHandleLen = (edgeLen) => {
+        const manual = ent.handleLen && ent.handleLen !== 'auto' ? parseInt(ent.handleLen, 10) : 0;
+        let len = manual || (edgeLen >= 900 ? 600 : (edgeLen >= 550 ? 320 : (edgeLen >= 380 ? 180 : (edgeLen >= 220 ? 160 : Math.max(56, Math.round(edgeLen * 0.55))))));
+        return Math.min(len, Math.max(40, edgeLen - 36));
+      };
+      const isTallVerticalDoor = (ent.category === 'tall' || (ent.category !== 'appliance_tower' && doorH >= 1200));
+      const drawDoorHandle = (lx0, lx1, ly0, ly1, hingeSide, isTopEdgeHoriz) => {
+        if ((!isCncGlassHandle && !isCGlassHandle && !isBarHandle) || state.showCarcassOnly || dt === 'no-door') return;
+        const leafW = Math.abs(lx1 - lx0);
+        const leafH = Math.abs(ly1 - ly0);
+        if (leafW < 40 || leafH < 40) return;
+
+        // Cánh tủ đứng (hoặc cánh cao >= 1200mm): tay nắm nằm ở cạnh dài (cạnh đứng đối diện bản lề)
+        if ((isTallVerticalDoor || leafH >= 1200) && leafH >= 900 && hingeSide) {
+          const hw = pickStdHandleLen(leafH);
+          const xEdge = hingeSide === 'left' ? lx1 : lx0;
+          const cy = (ly0 + ly1) / 2;
+          c.save();
+          c.setLineDash([]);
+          c.lineWidth = Math.max(1.2, (c.lineWidth || 1.2));
+          if (isCGlassHandle) {
+            const cW = Math.min(22, Math.max(10, leafW * 0.2));
+            const rx = hingeSide === 'left' ? (xEdge - cW) : xEdge;
+            const p0 = localToScreen(rx, ly0), p1 = localToScreen(rx + cW, ly0), p2 = localToScreen(rx + cW, ly1), p3 = localToScreen(rx, ly1);
+            c.fillStyle = c._pdfBlack ? 'rgba(100,116,139,0.28)' : 'rgba(148,163,184,0.34)';
+            c.beginPath(); c.moveTo(p0.x, p0.y); c.lineTo(p1.x, p1.y); c.lineTo(p2.x, p2.y); c.lineTo(p3.x, p3.y); c.closePath();
+            c.fill(); c.stroke();
+            const lipX = hingeSide === 'left' ? (xEdge - 6) : (xEdge + 6);
+            const l0 = localToScreen(lipX, ly0), l1 = localToScreen(lipX, ly1);
+            c.beginPath(); c.moveTo(l0.x, l0.y); c.lineTo(l1.x, l1.y); c.stroke();
+          } else if (isCncGlassHandle) {
+            const depth = 16;
+            const chamfer = Math.min(18, hw * 0.14);
+            const dx = hingeSide === 'left' ? -depth : depth;
+            const pA = localToScreen(xEdge, cy - hw / 2);
+            const pB = localToScreen(xEdge + dx, cy - hw / 2 + chamfer);
+            const pC = localToScreen(xEdge + dx, cy + hw / 2 - chamfer);
+            const pD = localToScreen(xEdge, cy + hw / 2);
+            c.beginPath();
+            c.moveTo(pA.x, pA.y); c.lineTo(pB.x, pB.y); c.lineTo(pC.x, pC.y); c.lineTo(pD.x, pD.y);
+            c.stroke();
+          } else {
+            const bx = hingeSide === 'left' ? (xEdge - 24) : (xEdge + 24);
+            const p1 = localToScreen(bx, cy - hw / 2), p2 = localToScreen(bx, cy + hw / 2);
+            c.lineWidth = 2.0;
+            c.beginPath(); c.moveTo(p1.x, p1.y); c.lineTo(p2.x, p2.y); c.stroke();
+          }
+          c.restore();
+          return;
+        }
+
+        // Cánh tủ dưới / tủ trên / ngăn kéo: tay nắm nằm ngang ở cạnh trên (tủ dưới) hoặc cạnh dưới (tủ trên)
+        const hw = pickStdHandleLen(leafW);
+        const yEdge = isTopEdgeHoriz ? ly1 : ly0;
+        const cx = (lx0 + lx1) / 2;
+        c.save();
+        c.setLineDash([]);
+        c.lineWidth = Math.max(1.2, (c.lineWidth || 1.2));
+        if (isCGlassHandle) {
+          const cH = Math.min(22, Math.max(10, leafH * 0.2));
+          const ry = isTopEdgeHoriz ? (yEdge - cH) : yEdge;
+          const p0 = localToScreen(lx0, ry), p1 = localToScreen(lx1, ry), p2 = localToScreen(lx1, ry + cH), p3 = localToScreen(lx0, ry + cH);
+          c.fillStyle = c._pdfBlack ? 'rgba(100,116,139,0.28)' : 'rgba(148,163,184,0.34)';
+          c.beginPath(); c.moveTo(p0.x, p0.y); c.lineTo(p1.x, p1.y); c.lineTo(p2.x, p2.y); c.lineTo(p3.x, p3.y); c.closePath();
+          c.fill(); c.stroke();
+          const lipY = isTopEdgeHoriz ? (yEdge - 6) : (yEdge + 6);
+          const l0 = localToScreen(lx0, lipY), l1 = localToScreen(lx1, lipY);
+          c.beginPath(); c.moveTo(l0.x, l0.y); c.lineTo(l1.x, l1.y); c.stroke();
+        } else if (isCncGlassHandle) {
+          const depth = Math.min(16, Math.max(10, leafH * 0.04));
+          const chamfer = Math.min(18, hw * 0.16);
+          const dy = isTopEdgeHoriz ? -depth : depth;
+          const pA = localToScreen(cx - hw / 2, yEdge);
+          const pB = localToScreen(cx - hw / 2 + chamfer, yEdge + dy);
+          const pC = localToScreen(cx + hw / 2 - chamfer, yEdge + dy);
+          const pD = localToScreen(cx + hw / 2, yEdge);
+          c.beginPath();
+          c.moveTo(pA.x, pA.y); c.lineTo(pB.x, pB.y); c.lineTo(pC.x, pC.y); c.lineTo(pD.x, pD.y);
+          c.stroke();
+        } else {
+          const by = isTopEdgeHoriz ? (yEdge - 24) : (yEdge + 24);
+          const p1 = localToScreen(cx - hw / 2, by), p2 = localToScreen(cx + hw / 2, by);
+          c.lineWidth = 2.0;
+          c.beginPath(); c.moveTo(p1.x, p1.y); c.lineTo(p2.x, p2.y); c.stroke();
+        }
+        c.restore();
+      };
+      const drawCncGlassHandle = (lx0, lx1, yEdge, isTopEdge) => {
+        drawDoorHandle(lx0, lx1, isTopEdge ? dBot : yEdge, isTopEdge ? yEdge : dTop, null, isTopEdge);
+      };
 
       if (ent.isSharedCarcass && Array.isArray(ent.bays) && ent.bays.length > 0) {
         const divT = ent.divThick || 20;
         const hideDoors = !!state.showCarcassOnly || dt === 'no-door';
-        let curX = 0;
-        drawLocalBox(0, legH, divT, boxH - topTrimH, !hideDoors);
-        curX += divT;
+        const innerPanelH = Math.max(20, boxH - topTrimH - bt);
+        const showCarcassLines = hideDoors || isGlass || ent.bays.some(b => b.doorType === 'no-door');
+        // Chỉ vẽ thùng bên trong khi bỏ cánh, cánh kính hoặc có khoang không cánh; nếu có cánh kín sẽ che kín thùng
+        if (showCarcassLines) {
+          drawLocalBox(0, legH, W, bt, false);
+          let cxCarc = 0;
+          drawLocalBox(0, legH + bt, divT, innerPanelH, false);
+          cxCarc += divT;
+          ent.bays.forEach((b) => {
+            cxCarc += Math.max(40, b.clearW || 400);
+            drawLocalBox(cxCarc, legH + bt, divT, innerPanelH, false);
+            cxCarc += divT;
+          });
+        } else if (isBevelWoodCab && (ent.category === 'base' || ent.category === 'corner_l') && !hideDoors) {
+          drawWoodRailBand(0, W, dTop, H - _stLip, ent._mergeWoodRailLeft, ent._mergeWoodRailRight, ent._woodRailJointRight);
+        } else if (!isUpperOrTop && boxH - doorH > 2) {
+          drawLocalBox(0, legH + doorH, W, boxH - doorH, false);
+        }
+        let curX = divT;
         const shCnt = ent.shelves || 0;
         ent.bays.forEach((bay, bIdx) => {
           const cw = Math.max(40, bay.clearW || 400);
           if (hideDoors || bay.doorType === 'no-door') {
-            drawLocalBox(curX, legH, cw, bt, false);
-            drawLocalBox(curX, H - topTrimH - bt, cw, bt, false);
+            const topBarH = !isUpperOrTop ? stretcherH : bt;
+            drawLocalBox(curX, H - topTrimH - topBarH, cw, topBarH, false);
             for (let s = 1; s <= shCnt; s++) {
               const sy = legH + ((boxH - topTrimH) * s) / (shCnt + 1);
               const sL = localToScreen(curX, sy), sR = localToScreen(curX + cw, sy);
@@ -2702,7 +3138,13 @@
               c.stroke();
               c.restore();
             } else {
-              drawLocalBox(dLeft, dBot, dw, doorH, false);
+              const dp0 = localToScreen(dLeft, dBot), dp1 = localToScreen(dLeft + dw, dBot), dp2 = localToScreen(dLeft + dw, dTop), dp3 = localToScreen(dLeft, dTop);
+              c.save();
+              c.fillStyle = c._pdfBlack ? '#ffffff' : '#090f1a';
+              c.beginPath();
+              c.moveTo(dp0.x, dp0.y); c.lineTo(dp1.x, dp1.y); c.lineTo(dp2.x, dp2.y); c.lineTo(dp3.x, dp3.y); c.closePath();
+              c.fill(); c.stroke();
+              c.restore();
             }
             c.save(); c.setLineDash([4, 3]);
             const tri = (x0, x1, y0, y1, side) => {
@@ -2711,9 +3153,15 @@
               const pM = localToScreen(side === 'left' ? x0 : x1, (y0 + y1) / 2);
               c.beginPath(); c.moveTo(pT.x, pT.y); c.lineTo(pM.x, pM.y); c.lineTo(pB.x, pB.y); c.stroke();
             };
-            if (bdt === '1-left') tri(dLeft, dRight, dBot, dTop, 'left');
-            else if (bdt === '1-right') tri(dLeft, dRight, dBot, dTop, 'right');
-            else if (bdt === '2-door') {
+            const hEdgeY = !isUpperOrTop ? dTop : dBot;
+            const hIsTop = !isUpperOrTop;
+            if (bdt === '1-left') {
+              tri(dLeft, dRight, dBot, dTop, 'left');
+              drawDoorHandle(dLeft, dRight, dBot, dTop, 'left', hIsTop);
+            } else if (bdt === '1-right') {
+              tri(dLeft, dRight, dBot, dTop, 'right');
+              drawDoorHandle(dLeft, dRight, dBot, dTop, 'right', hIsTop);
+            } else if (bdt === '2-door') {
               const mx = (dLeft + dRight) / 2;
               c.setLineDash([]);
               const mB = localToScreen(mx, dBot), mT = localToScreen(mx, dTop);
@@ -2721,12 +3169,15 @@
               c.setLineDash([4, 3]);
               tri(dLeft, mx, dBot, dTop, 'left');
               tri(mx, dRight, dBot, dTop, 'right');
+              drawDoorHandle(dLeft, mx, dBot, dTop, 'left', hIsTop);
+              drawDoorHandle(mx, dRight, dBot, dTop, 'right', hIsTop);
             } else if (bdt === 'blum-lift') {
               const mL = localToScreen(dLeft, dBot + doorH / 2), mR = localToScreen(dRight, dBot + doorH / 2);
               c.setLineDash([]); c.beginPath(); c.moveTo(mL.x, mL.y); c.lineTo(mR.x, mR.y); c.stroke();
               c.setLineDash([4, 3]);
               const bL = localToScreen(dLeft, dBot), bR = localToScreen(dRight, dBot), tM = localToScreen((dLeft + dRight) / 2, dTop);
               c.beginPath(); c.moveTo(bL.x, bL.y); c.lineTo(tM.x, tM.y); c.lineTo(bR.x, bR.y); c.stroke();
+              drawDoorHandle(dLeft, dRight, dBot, dBot + doorH / 2, null, false);
             } else if (bdt === 'rice-bin') {
               c.setLineDash([]);
               const capH = doorH > 220 ? 60 : 0;
@@ -2738,11 +3189,67 @@
               drawLocalBox(cx - dw * 0.2, dBot + 30, dw * 0.4, 46, false);
             } else if (bdt === 'drawer-2' || bdt === 'drawer-3' || bdt === 'drawer-1') {
               const cnt = bdt === 'drawer-1' ? 1 : (bdt === 'drawer-2' ? 2 : 3);
-              const eh = doorH / cnt;
-              for (let k = 1; k < cnt; k++) {
-                const yk = dBot + eh * k;
-                const l1 = localToScreen(dLeft, yk), l2 = localToScreen(dRight, yk);
-                c.setLineDash([]); c.beginPath(); c.moveTo(l1.x, l1.y); c.lineTo(l2.x, l2.y); c.stroke();
+              const drwGap = (isBevelWoodHandle && !isGlass && cnt > 1) ? 25 : 0;
+              const eh = Math.max(30, (effDoorH - drwGap * (cnt - 1)) / cnt);
+              c.setLineDash([]);
+              for (let k = 0; k < cnt; k++) {
+                const dy0 = dBot + k * (eh + drwGap);
+                const dy1 = dy0 + eh;
+                if (k > 0 && drwGap > 0) {
+                  drawWoodRailBand(dLeft, dRight, dy0 - drwGap, dy0, false, false, false);
+                } else if (k > 0) {
+                  const l1 = localToScreen(dLeft, dy0), l2 = localToScreen(dRight, dy0);
+                  c.beginPath(); c.moveTo(l1.x, l1.y); c.lineTo(l2.x, l2.y); c.stroke();
+                }
+                if (isCncGlassHandle || isCGlassHandle) {
+                  drawDoorHandle(dLeft, dRight, dy0, dy1, null, true);
+                } else if (!isBevelWoodHandle) {
+                  const hwDrw = pickStdHandleLen(dw);
+                  const hMid = (dy0 + dy1) / 2, cxDrw = (dLeft + dRight) / 2;
+                  const h1 = localToScreen(cxDrw - hwDrw / 2, hMid), h2 = localToScreen(cxDrw + hwDrw / 2, hMid);
+                  c.beginPath(); c.moveTo(h1.x, h1.y); c.lineTo(h2.x, h2.y); c.stroke();
+                }
+              }
+            } else if (bdt === 'flip-1') {
+              const bL = localToScreen(dLeft, dBot), bR = localToScreen(dRight, dBot), tM = localToScreen((dLeft + dRight) / 2, dTop);
+              c.beginPath(); c.moveTo(bL.x, bL.y); c.lineTo(tM.x, tM.y); c.lineTo(bR.x, bR.y); c.stroke();
+              drawDoorHandle(dLeft, dRight, dBot, dTop, null, false);
+            } else if (bdt === 'piston-flip') {
+              const midY = dBot + doorH / 2;
+              const mL = localToScreen(dLeft, midY), mR = localToScreen(dRight, midY);
+              c.setLineDash([]); c.beginPath(); c.moveTo(mL.x, mL.y); c.lineTo(mR.x, mR.y); c.stroke();
+              c.setLineDash([4, 3]);
+              const bL = localToScreen(dLeft, dBot), bR = localToScreen(dRight, dBot), mM = localToScreen((dLeft + dRight) / 2, midY);
+              const tM = localToScreen((dLeft + dRight) / 2, dTop);
+              c.beginPath(); c.moveTo(bL.x, bL.y); c.lineTo(mM.x, mM.y); c.lineTo(bR.x, bR.y);
+              c.moveTo(mL.x, mL.y); c.lineTo(tM.x, tM.y); c.lineTo(mR.x, mR.y); c.stroke();
+              drawDoorHandle(dLeft, dRight, dBot, midY, null, false);
+              drawDoorHandle(dLeft, dRight, midY, dTop, null, false);
+            } else if (bdt === '3-door') {
+              const x1 = dLeft + dw / 3, x2 = dLeft + (2 * dw) / 3;
+              c.setLineDash([]);
+              const s1b = localToScreen(x1, dBot), s1t = localToScreen(x1, dTop);
+              const s2b = localToScreen(x2, dBot), s2t = localToScreen(x2, dTop);
+              c.beginPath(); c.moveTo(s1b.x, s1b.y); c.lineTo(s1t.x, s1t.y); c.moveTo(s2b.x, s2b.y); c.lineTo(s2t.x, s2t.y); c.stroke();
+              c.setLineDash([4, 3]);
+              tri(dLeft, x1, dBot, dTop, 'left');
+              tri(x1, x2, dBot, dTop, 'left');
+              tri(x2, dRight, dBot, dTop, 'right');
+            } else if (bdt === '3-left-pair' || bdt === '3-right-pair') {
+              const x1 = dLeft + dw / 3, x2 = dLeft + (2 * dw) / 3;
+              c.setLineDash([]);
+              const s1b = localToScreen(x1, dBot), s1t = localToScreen(x1, dTop);
+              const s2b = localToScreen(x2, dBot), s2t = localToScreen(x2, dTop);
+              c.beginPath(); c.moveTo(s1b.x, s1b.y); c.lineTo(s1t.x, s1t.y); c.moveTo(s2b.x, s2b.y); c.lineTo(s2t.x, s2t.y); c.stroke();
+              c.setLineDash([4, 3]);
+              if (bdt === '3-left-pair') {
+                tri(dLeft, x1, dBot, dTop, 'left');
+                tri(x1, x2, dBot, dTop, 'left');
+                tri(x2, dRight, dBot, dTop, 'right');
+              } else {
+                tri(dLeft, x1, dBot, dTop, 'left');
+                tri(x1, x2, dBot, dTop, 'right');
+                tri(x2, dRight, dBot, dTop, 'right');
               }
             }
             c.restore();
@@ -2756,9 +3263,7 @@
             c.fillText(bay.label, mp.x, mp.y);
             c.restore();
           }
-          curX += cw;
-          drawLocalBox(curX, legH, divT, boxH - topTrimH, !hideDoors);
-          curX += divT;
+          curX += cw + divT;
         });
       } else if (dt === 'rice-bin' && !state.showCarcassOnly) {
         const capH = doorH > 220 ? 60 : 0;
@@ -2816,7 +3321,9 @@
         }
       } else {
         // Solid door covers carcass; only show clean exposed top rail (thanh giằng) if doorH < boxH
-        if (!isUpperOrTop && boxH - doorH > 2) {
+        if (isBevelWoodCab && (ent.category === 'base' || ent.category === 'corner_l') && !state.showCarcassOnly && dt !== 'no-door') {
+          drawWoodRailBand(0, W, dTop, H - _stLip, ent._mergeWoodRailLeft, ent._mergeWoodRailRight, ent._woodRailJointRight);
+        } else if (!isUpperOrTop && boxH - doorH > 2) {
           drawLocalBox(0, legH + doorH, W, boxH - doorH, false);
         } else if (isUpperOrTop && dBot - legH > 2) {
           drawLocalBox(0, legH, W, dBot - legH, false);
@@ -2936,7 +3443,9 @@
         c.restore();
       }
 
-      if (ent.category === 'appliance_tower' && !state.showCarcassOnly && dt !== 'no-door') {
+      if (ent.isSharedCarcass && Array.isArray(ent.bays) && ent.bays.length > 0) {
+        // Shared-carcass bay doors & dividers already rendered above
+      } else if (ent.category === 'appliance_tower' && !state.showCarcassOnly && dt !== 'no-door') {
         const mode = ent.appMode || 'both';
         const ovenH = (mode === 'both' || mode === 'oven') ? 600 : 0;
         const microH = (mode === 'both' || mode === 'microwave') ? 390 : 0;
@@ -2958,24 +3467,37 @@
               drawLocalBox(2, dy0, W - 4, dy1 - dy0, false);
               const p1 = localToScreen(2, dy0), p2 = localToScreen(W - 2, dy1), p3 = localToScreen(W - 2, dy0), p4 = localToScreen(2, dy1);
               c.beginPath(); c.moveTo(p1.x, p1.y); c.lineTo(p2.x, p2.y); c.moveTo(p3.x, p3.y); c.lineTo(p4.x, p4.y); c.stroke();
+              if (isCncGlassHandle || isCGlassHandle || isBarHandle) {
+                drawDoorHandle(2, W - 2, dy0, dy1, null, true);
+              } else {
+                const hwDrw = pickStdHandleLen(W - 4);
+                const hMid = (dy0 + dy1) / 2;
+                const h1 = localToScreen(W / 2 - hwDrw / 2, hMid), h2 = localToScreen(W / 2 + hwDrw / 2, hMid);
+                c.setLineDash([]); c.beginPath(); c.moveTo(h1.x, h1.y); c.lineTo(h2.x, h2.y); c.stroke();
+                c.setLineDash([4, 3]);
+              }
             }
           } else if (zDt === '1-left') {
             const pTR = localToScreen(W - 2, y1), pML = localToScreen(2, (y0 + y1) / 2), pBR = localToScreen(W - 2, y0);
             c.beginPath(); c.moveTo(pTR.x, pTR.y); c.lineTo(pML.x, pML.y); c.lineTo(pBR.x, pBR.y); c.stroke();
+            drawDoorHandle(2, W - 2, y0, y1, 'left', y0 <= legH + 5);
           } else if (zDt === '1-right') {
             const pTL = localToScreen(2, y1), pMR = localToScreen(W - 2, (y0 + y1) / 2), pBL = localToScreen(2, y0);
             c.beginPath(); c.moveTo(pTL.x, pTL.y); c.lineTo(pMR.x, pMR.y); c.lineTo(pBL.x, pBL.y); c.stroke();
+            drawDoorHandle(2, W - 2, y0, y1, 'right', y0 <= legH + 5);
           } else if (zDt === '2-door') {
             const mB = localToScreen(W / 2, y0), mT = localToScreen(W / 2, y1);
             c.setLineDash([]); c.beginPath(); c.moveTo(mB.x, mB.y); c.lineTo(mT.x, mT.y); c.stroke();
             c.setLineDash([4, 3]);
-            const pBL = localToScreen(2, y0), pTL = localToScreen(2, y1), pBR = localToScreen(W - 2, y0), pTR = localToScreen(W - 2, y1);
             const pML = localToScreen(2, (y0 + y1) / 2), pMR = localToScreen(W - 2, (y0 + y1) / 2);
             c.beginPath(); c.moveTo(mT.x, mT.y); c.lineTo(pML.x, pML.y); c.lineTo(mB.x, mB.y);
             c.moveTo(mT.x, mT.y); c.lineTo(pMR.x, pMR.y); c.lineTo(mB.x, mB.y); c.stroke();
+            drawDoorHandle(2, W / 2, y0, y1, 'left', y0 <= legH + 5);
+            drawDoorHandle(W / 2, W - 2, y0, y1, 'right', y0 <= legH + 5);
           } else if (zDt === 'flip-1') {
             const pBL = localToScreen(2, y0), pBR = localToScreen(W - 2, y0), pTM = localToScreen(W / 2, y1);
             c.beginPath(); c.moveTo(pBL.x, pBL.y); c.lineTo(pTM.x, pTM.y); c.lineTo(pBR.x, pBR.y); c.stroke();
+            drawDoorHandle(2, W - 2, y0, y1, null, false);
           } else if (zDt === 'piston-flip') {
             const ym = (y0 + y1) / 2;
             const mL = localToScreen(2, ym), mR = localToScreen(W - 2, ym);
@@ -2984,6 +3506,8 @@
             const bL = localToScreen(2, y0), bR = localToScreen(W - 2, y0), midM = localToScreen(W / 2, ym), topM = localToScreen(W / 2, y1);
             c.beginPath(); c.moveTo(bL.x, bL.y); c.lineTo(midM.x, midM.y); c.lineTo(bR.x, bR.y);
             c.moveTo(mL.x, mL.y); c.lineTo(topM.x, topM.y); c.lineTo(mR.x, mR.y); c.stroke();
+            drawDoorHandle(2, W - 2, y0, ym, null, false);
+            drawDoorHandle(2, W - 2, ym, y1, null, false);
           }
           c.restore();
         };
@@ -3059,20 +3583,31 @@
       } else if (dt === 'drawer-1' || dt === 'drawer-2' || dt === 'drawer-3' || dt === 'drawers') {
         const cnt = dt === 'drawer-1' ? 1 : (dt === 'drawer-2' ? 2 : 3);
         const isCustomT = ent.tierMode === 'custom' && ent.drawerHeights && ent.drawerHeights.length;
-        const maxTop = dBot + doorH;
-        const gap = 2;
-        const evenH = (doorH - gap * (cnt - 1)) / cnt;
+        const maxTop = dTop;
+        const gap = (isBevelWoodHandle && !isGlass) ? 25 : 2;
+        const evenH = Math.max(30, (effDoorH - gap * (cnt - 1)) / cnt);
         let curY = dBot;
         for (let i = 0; i < cnt; i++) {
           const dh = isCustomT && ent.drawerHeights[i] ? ent.drawerHeights[i] : evenH;
           const yEnd = (i === cnt - 1 && !isCustomT) ? maxTop : Math.min(maxTop, curY + dh);
           if (yEnd > curY + 2) {
             drawLocalBox(0, curY, W, yEnd - curY, false);
-            const hMid = (curY + yEnd) / 2;
-            const h1 = localToScreen(W * 0.35, hMid), h2 = localToScreen(W * 0.65, hMid);
-            c.beginPath(); c.moveTo(h1.x, h1.y); c.lineTo(h2.x, h2.y); c.stroke();
+            if (isCncGlassHandle || isCGlassHandle) {
+              drawDoorHandle(2, W - 2, curY, yEnd, null, true);
+            } else if (!isBevelWoodHandle) {
+              const hwDrw = pickStdHandleLen(W - 4);
+              const hMid = (curY + yEnd) / 2;
+              const h1 = localToScreen(W / 2 - hwDrw / 2, hMid), h2 = localToScreen(W / 2 + hwDrw / 2, hMid);
+              c.beginPath(); c.moveTo(h1.x, h1.y); c.lineTo(h2.x, h2.y); c.stroke();
+            }
+          }
+          if (i < cnt - 1 && isBevelWoodHandle && !isGlass) {
+            drawWoodRailBand(0, W, yEnd, yEnd + gap, false, false, false);
           }
           curY = yEnd + gap;
+        }
+        if (isBevelWoodCab && (ent.category === 'base' || ent.category === 'corner_l')) {
+          drawWoodRailBand(0, W, dTop, H - _stLip, ent._mergeWoodRailLeft, ent._mergeWoodRailRight, ent._woodRailJointRight);
         }
       } else {
         const drawLeafCover = (x0, y0, lw, lh) => {
@@ -3137,8 +3672,15 @@
           }
           c.stroke();
         };
-        if (dt === '1-left') drawDoorTriangle(2, W - 2, dBot, dTop, 'left');
-        else if (dt === '1-right') drawDoorTriangle(2, W - 2, dBot, dTop, 'right');
+        const stdEdgeY = !isUpperOrTop ? dTop : dBot;
+        const stdIsTop = !isUpperOrTop;
+        if (dt === '1-left') {
+          drawDoorTriangle(2, W - 2, dBot, dTop, 'left');
+          drawDoorHandle(2, W - 2, dBot, dTop, 'left', stdIsTop);
+        } else if (dt === '1-right') {
+          drawDoorTriangle(2, W - 2, dBot, dTop, 'right');
+          drawDoorHandle(2, W - 2, dBot, dTop, 'right', stdIsTop);
+        }
         else if (dt === 'pullout') {
           // Cánh kéo tủ kho: ký hiệu mũi tên kéo ngang/đứng + các tầng rổ kéo
           const pTL = localToScreen(2, dTop), pBR = localToScreen(W - 2, dBot);
@@ -3155,6 +3697,8 @@
           c.setLineDash([4, 3]);
           drawDoorTriangle(2, W / 2, dBot, dTop, 'left');
           drawDoorTriangle(W / 2, W - 2, dBot, dTop, 'right');
+          drawDoorHandle(2, W / 2, dBot, dTop, 'left', stdIsTop);
+          drawDoorHandle(W / 2, W - 2, dBot, dTop, 'right', stdIsTop);
         } else if (dt === '3-left-pair' || dt === '3-right-pair') {
           const w1 = W / 3, w2 = (2 * W) / 3;
           const d1b = localToScreen(w1, dBot), d1t = localToScreen(w1, dTop);
@@ -3172,12 +3716,13 @@
             drawDoorTriangle(w2, W - 2, dBot, dTop, 'right');
           }
         } else if (dt === 'blum-lift') {
-          // Tay nâng Blum: gạch ngang giữa + 1 chữ ^ lớn từ đáy dưới cùng lên đỉnh trên cùng
+          // Tay nâng Blum: gạch ngang giữa + 1 chữ ^ lớn từ đáy dưới cùng lên đỉnh trên cùng; tay nắm CNC nằm ở cạnh dưới cánh dưới
           const mL = localToScreen(2, dBot + doorH / 2), mR = localToScreen(W - 2, dBot + doorH / 2);
           c.setLineDash([]); c.beginPath(); c.moveTo(mL.x, mL.y); c.lineTo(mR.x, mR.y); c.stroke();
           c.setLineDash([4, 3]);
           const bL = localToScreen(2, dBot), bR = localToScreen(W - 2, dBot), topM = localToScreen(W / 2, dTop);
           c.beginPath(); c.moveTo(bL.x, bL.y); c.lineTo(topM.x, topM.y); c.lineTo(bR.x, bR.y); c.stroke();
+          drawDoorHandle(2, W - 2, dBot, dBot + doorH / 2, null, false);
         } else if (dt === 'flip-1' || dt === 'piston-flip' || dt === 'flip-3') {
           const cnt = dt === 'flip-1' ? 1 : (dt === 'piston-flip' ? 2 : 3);
           const isCustomT = ent.tierMode === 'custom' && ent.drawerHeights && ent.drawerHeights.length;
@@ -3194,6 +3739,7 @@
             c.setLineDash([4, 3]);
             const bL = localToScreen(2, y0), bR = localToScreen(W - 2, y0), topM = localToScreen(W / 2, y1);
             c.beginPath(); c.moveTo(bL.x, bL.y); c.lineTo(topM.x, topM.y); c.lineTo(bR.x, bR.y); c.stroke();
+            drawDoorHandle(2, W - 2, y0, y1, null, false);
             curTop = y0;
           }
         }
@@ -3295,6 +3841,45 @@
           const mL = localToScreen(0, H), mR = localToScreen(W, H);
           c.beginPath(); c.moveTo(mL.x, mL.y); c.lineTo(mR.x, mR.y); c.stroke();
         }
+        c.restore();
+      }
+
+      // Vẽ Vòi rửa bát cổ ngỗng trên Mặt đứng cho Tủ chậu rửa
+      if ((ent.category === 'base' || ent.category === 'corner_l') && (ent.baseRole === 'sink' || ent.appliance === 'sink' || /chậu/i.test(ent.name || ''))) {
+        const fy = H + stoneH;
+        const cx = W / 2;
+        const fH = Math.min(300, Math.max(220, W * 0.34));
+        const spoutR = Math.min(95, Math.max(65, W * 0.11));
+        c.save();
+        if (state.showCarcassOnly) c.setLineDash([4, 3]);
+        c.strokeStyle = c._pdfBlack ? '#000000' : '#cbd5e1';
+        c.fillStyle = c._pdfBlack ? '#e2e8f0' : '#1e293b';
+        c.lineWidth = isSelected ? 2 : 1.4;
+        // Đế vòi (50x18mm)
+        const b0 = localToScreen(cx - 25, fy), b1 = localToScreen(cx + 25, fy), b2 = localToScreen(cx + 25, fy + 18), b3 = localToScreen(cx - 25, fy + 18);
+        c.beginPath(); c.moveTo(b0.x, b0.y); c.lineTo(b1.x, b1.y); c.lineTo(b2.x, b2.y); c.lineTo(b3.x, b3.y); c.closePath(); c.fill(); c.stroke();
+        // Thân trụ dưới (28x65mm) + tay gạt bên phải
+        const t0 = localToScreen(cx - 14, fy + 18), t1 = localToScreen(cx + 14, fy + 18), t2 = localToScreen(cx + 14, fy + 80), t3 = localToScreen(cx - 14, fy + 80);
+        c.beginPath(); c.moveTo(t0.x, t0.y); c.lineTo(t1.x, t1.y); c.lineTo(t2.x, t2.y); c.lineTo(t3.x, t3.y); c.closePath(); c.fill(); c.stroke();
+        const h0 = localToScreen(cx + 14, fy + 45), h1 = localToScreen(cx + 52, fy + 58), h2 = localToScreen(cx + 50, fy + 70), h3 = localToScreen(cx + 14, fy + 58);
+        c.beginPath(); c.moveTo(h0.x, h0.y); c.lineTo(h1.x, h1.y); c.lineTo(h2.x, h2.y); c.lineTo(h3.x, h3.y); c.closePath(); c.fill(); c.stroke();
+        // Cổ ngỗng uốn cong (2 nét song song) + đầu vòi
+        const sBot = localToScreen(cx, fy + 80);
+        const sTop = localToScreen(cx, fy + fH);
+        const sPeak = localToScreen(cx + spoutR * 0.55, fy + fH + 38);
+        const sTip = localToScreen(cx + spoutR, fy + fH - 45);
+        c.lineWidth = Math.max(2, Math.min(4.5, 16 * sc));
+        c.lineCap = 'round';
+        c.beginPath();
+        c.moveTo(sBot.x, sBot.y);
+        c.lineTo(sTop.x, sTop.y - 10 * sc);
+        c.quadraticCurveTo(sPeak.x, sPeak.y, sTip.x, sTip.y);
+        c.stroke();
+        // Đầu tạo bọt
+        const a0 = localToScreen(cx + spoutR - 9, fy + fH - 45), a1 = localToScreen(cx + spoutR + 9, fy + fH - 45);
+        const a2 = localToScreen(cx + spoutR + 7, fy + fH - 60), a3 = localToScreen(cx + spoutR - 7, fy + fH - 60);
+        c.lineWidth = 1.2;
+        c.beginPath(); c.moveTo(a0.x, a0.y); c.lineTo(a1.x, a1.y); c.lineTo(a2.x, a2.y); c.lineTo(a3.x, a3.y); c.closePath(); c.fill(); c.stroke();
         c.restore();
       }
     } else {
@@ -4064,9 +4649,13 @@
         const dx = pt.x - state.cmdPts[0].x, dy = pt.y - state.cmdPts[0].y;
         if (tool === 'move') {
           state.entities = state.entities.map(e => state.selectedIds.has(e.id) ? translateEntity(e, dx, dy) : e);
-          state.entities.filter(e => state.selectedIds.has(e.id)).forEach(e => syncTwoWayTallRefs(e));
+          let fitted = 0;
+          state.entities.filter(e => state.selectedIds.has(e.id)).forEach(e => {
+            if (autoFitCabinetInBoundedGap(e)) fitted++;
+            syncTwoWayTallRefs(e);
+          });
           state.cmdPts = []; state.cmdStep = 0;
-          showToast('Đã di chuyển (vẫn giữ lệnh Move)');
+          showToast(fitted > 0 ? 'Đã di chuyển & tự co/giãn vừa khít khoang trống' : 'Đã di chuyển (vẫn giữ lệnh Move)');
         } else {
           const copies = state.entities.filter(e => state.selectedIds.has(e.id)).map(e => {
             const c = translateEntity(e, dx, dy);
@@ -4074,7 +4663,12 @@
             return c;
           });
           state.entities.push(...copies);
-          showToast(`Đã sao chép ${copies.length} đối tượng`);
+          let fitted = 0;
+          copies.forEach(c => {
+            if (autoFitCabinetInBoundedGap(c)) fitted++;
+            syncTwoWayTallRefs(c);
+          });
+          showToast(fitted > 0 ? `Đã sao chép & tự co/giãn vừa khít khoang trống` : `Đã sao chép ${copies.length} đối tượng`);
         }
       }
     } else if (tool === 'mirror') {
@@ -4306,13 +4900,14 @@
       saveSnapshot();
       if (state.activeTool === 'move') {
         state.entities = state.entities.map(ent => state.selectedIds.has(ent.id) ? translateEntity(ent, dx, dy) : ent);
+        state.entities.filter(e => state.selectedIds.has(e.id)).forEach(e => { autoFitCabinetInBoundedGap(e); syncTwoWayTallRefs(e); });
       } else {
         const copies = state.entities.filter(ent => state.selectedIds.has(ent.id)).map(ent => {
           const c = translateEntity(ent, dx, dy); c.id = uid(); return c;
         });
         state.entities.push(...copies);
+        copies.forEach(c => { autoFitCabinetInBoundedGap(c); syncTwoWayTallRefs(c); });
       }
-      state.entities.filter(e => state.selectedIds.has(e.id)).forEach(e => syncTwoWayTallRefs(e));
       render();
       showToast(`${state.activeTool === 'move' ? 'Đã di chuyển' : 'Đã sao chép'} ${dist}mm`);
     });
@@ -4869,22 +5464,99 @@
   });
 
   function computePlinthMerges(cabs) {
-    const bases = cabs.filter(c => (c.legStyle || 'plinth') !== 'legs' && (c.legH === undefined ? 100 : c.legH) > 0);
-    bases.forEach(a => {
-      const aLeg = a.legH === undefined ? 100 : a.legH;
-      a._mergePlinthLeft = bases.some(b => b !== a && b.d === a.d && b.h === a.h && (b.legH === undefined ? 100 : b.legH) === aLeg && Math.abs((b.x + b.w) - a.x) < 6);
-      a._mergePlinthRight = bases.some(b => b !== a && b.d === a.d && b.h === a.h && (b.legH === undefined ? 100 : b.legH) === aLeg && Math.abs((a.x + a.w) - b.x) < 6);
+    const getMaxBoardLen = (c) => (c.faceStyle === 'glass' ? 3000 : 2400);
+    cabs.forEach(c => {
+      c._mergePlinthLeft = false; c._mergePlinthRight = false; c._plinthJointRight = false;
+      c._mergeTopTrimLeft = false; c._mergeTopTrimRight = false; c._topTrimJointRight = false;
+      c._mergeStoneLeft = false; c._mergeStoneRight = false;
+      c._mergeWoodRailLeft = false; c._mergeWoodRailRight = false; c._woodRailJointRight = false;
     });
-    // Merge Stone Countertops continuously across adjacent base/corner_l modules
-    const stones = cabs.filter(c => (c.category === 'base' || c.category === 'corner_l') && (c.stoneThick !== undefined ? c.stoneThick : 20) > 0);
-    cabs.forEach(c => { c._mergeStoneLeft = false; c._mergeStoneRight = false; });
-    stones.forEach(a => {
-      const aSt = a.stoneThick !== undefined ? a.stoneThick : 20;
-      const aLip = a.stoneLip !== undefined ? a.stoneLip : 20;
-      const aTop = (a.y || 0) + a.h;
-      a._mergeStoneLeft = stones.some(b => b !== a && (b.stoneThick !== undefined ? b.stoneThick : 20) === aSt && (b.stoneLip !== undefined ? b.stoneLip : 20) === aLip && Math.abs(((b.y || 0) + b.h) - aTop) < 4 && Math.abs((b.x + b.w) - a.x) < 6);
-      a._mergeStoneRight = stones.some(b => b !== a && (b.stoneThick !== undefined ? b.stoneThick : 20) === aSt && (b.stoneLip !== undefined ? b.stoneLip : 20) === aLip && Math.abs(((b.y || 0) + b.h) - aTop) < 4 && Math.abs((a.x + a.w) - b.x) < 6);
-    });
+
+    // 1) Phào chân: nối liền tối đa 2400mm (gỗ) / 3000mm (kính); vượt khổ tự động nối tại giao điểm 2 module
+    const bases = cabs.filter(c => (c.legStyle || 'plinth') !== 'legs' && (c.legH === undefined ? 100 : c.legH) > 0)
+      .sort((a, b) => a.x - b.x);
+    let pRunLen = 0;
+    for (let i = 0; i < bases.length; i++) {
+      const cur = bases[i];
+      if (i === 0) { pRunLen = cur.w; continue; }
+      const prev = bases[i - 1];
+      const prevLeg = prev.legH === undefined ? 100 : prev.legH;
+      const curLeg = cur.legH === undefined ? 100 : cur.legH;
+      const adj = prev.d === cur.d && prev.h === cur.h && prevLeg === curLeg && Math.abs((prev.y || 0) - (cur.y || 0)) < 6 && Math.abs((prev.x + prev.w) - cur.x) < 6;
+      const maxLen = Math.min(getMaxBoardLen(prev), getMaxBoardLen(cur));
+      if (adj && (pRunLen + cur.w <= maxLen)) {
+        prev._mergePlinthRight = true;
+        cur._mergePlinthLeft = true;
+        pRunLen += cur.w;
+      } else {
+        if (adj) prev._plinthJointRight = true;
+        pRunLen = cur.w;
+      }
+    }
+
+    // 1b) Ốp xà gỗ (Tay nắm âm vát cánh gỗ): nối liền tối đa 2400mm (2.4m); không dùng cho cánh kính
+    const woodRails = cabs.filter(c => (c.category === 'base' || c.category === 'corner_l') && c.handleType === 'bevel_wood' && c.faceStyle !== 'glass' && c.doorType !== 'no-door')
+      .sort((a, b) => a.x - b.x);
+    let wrRunLen = 0;
+    for (let i = 0; i < woodRails.length; i++) {
+      const cur = woodRails[i];
+      if (i === 0) { wrRunLen = cur.w; continue; }
+      const prev = woodRails[i - 1];
+      const adj = prev.h === cur.h && Math.abs((prev.y || 0) - (cur.y || 0)) < 6 && Math.abs((prev.x + prev.w) - cur.x) < 6;
+      if (adj && (wrRunLen + cur.w <= 2400)) {
+        prev._mergeWoodRailRight = true;
+        cur._mergeWoodRailLeft = true;
+        wrRunLen += cur.w;
+      } else {
+        if (adj) prev._woodRailJointRight = true;
+        wrRunLen = cur.w;
+      }
+    }
+
+    // 2) Phào nóc: nối liền tối đa 2400mm (gỗ) / 3000mm (kính); vượt khổ tự động nối tại giao điểm 2 module
+    const trims = cabs.filter(c => {
+      const isUpOrApp = c.category === 'upper' || c.category === 'top' || c.category === 'corner_l_upper' || c.category === 'fridge_cab' || c.category === 'appliance_tower';
+      return isUpOrApp && c.hasTopTrim && (c.topTrimH || 60) > 0;
+    }).sort((a, b) => a.x - b.x);
+    let tRunLen = 0;
+    for (let i = 0; i < trims.length; i++) {
+      const cur = trims[i];
+      if (i === 0) { tRunLen = cur.w; continue; }
+      const prev = trims[i - 1];
+      const prevTH = prev.topTrimH || 60, curTH = cur.topTrimH || 60;
+      const adj = prevTH === curTH && Math.abs(((prev.y || 0) + prev.h) - ((cur.y || 0) + cur.h)) < 4 && Math.abs((prev.x + prev.w) - cur.x) < 6;
+      const maxLen = Math.min(getMaxBoardLen(prev), getMaxBoardLen(cur));
+      if (adj && (tRunLen + cur.w <= maxLen)) {
+        prev._mergeTopTrimRight = true;
+        cur._mergeTopTrimLeft = true;
+        tRunLen += cur.w;
+      } else {
+        if (adj) prev._topTrimJointRight = true;
+        tRunLen = cur.w;
+      }
+    }
+
+    // 3) Mặt đá: nối liền tối đa khổ đá 3000mm
+    const stones = cabs.filter(c => (c.category === 'base' || c.category === 'corner_l') && (c.stoneThick !== undefined ? c.stoneThick : 20) > 0)
+      .sort((a, b) => a.x - b.x);
+    let sRunLen = 0;
+    for (let i = 0; i < stones.length; i++) {
+      const cur = stones[i];
+      if (i === 0) { sRunLen = cur.w; continue; }
+      const prev = stones[i - 1];
+      const pSt = prev.stoneThick !== undefined ? prev.stoneThick : 20;
+      const cSt = cur.stoneThick !== undefined ? cur.stoneThick : 20;
+      const pLip = prev.stoneLip !== undefined ? prev.stoneLip : 20;
+      const cLip = cur.stoneLip !== undefined ? cur.stoneLip : 20;
+      const adj = pSt === cSt && pLip === cLip && Math.abs(((prev.y || 0) + prev.h) - ((cur.y || 0) + cur.h)) < 4 && Math.abs((prev.x + prev.w) - cur.x) < 6;
+      if (adj && (sRunLen + cur.w <= 3000)) {
+        prev._mergeStoneRight = true;
+        cur._mergeStoneLeft = true;
+        sRunLen += cur.w;
+      } else {
+        sRunLen = cur.w;
+      }
+    }
   }
 
   function computeCabinetAutoCutdims(planCabs, projectedElevCabs) {
@@ -5105,6 +5777,10 @@
             bTopWithStone = baseWallY + b.h + bStone;
             if (bLeg > 0) dims.push({ id: 'vl_leg_' + wid, type: 'dim', layer: 'KichThuoc', isElevEnt: true, zone: 'kitchen', x1: lx, y1: baseWallY, x2: lx, y2: baseWallY + bLeg, extOffset: 220, stagger: true, staggerDir: -1 });
             dims.push({ id: 'vl_bdoor_' + wid, type: 'dim', layer: 'KichThuoc', isElevEnt: true, zone: 'kitchen', x1: lx, y1: baseWallY + bLeg, x2: lx, y2: baseWallY + bLeg + bDoor, extOffset: 220 });
+            const bStoneLip = bStone > 0 ? Math.max(0, b.stoneLip !== undefined ? b.stoneLip : 20) : 0;
+            if (b.handleType === 'bevel_wood' && b.faceStyle !== 'glass' && (baseWallY + b.h - bStoneLip) - (baseWallY + bLeg + bDoor) >= 15) {
+              dims.push({ id: 'vl_bevel_' + wid, type: 'dim', layer: 'KichThuoc', isElevEnt: true, zone: 'kitchen', x1: lx, y1: baseWallY + bLeg + bDoor, x2: lx, y2: baseWallY + b.h - bStoneLip, extOffset: 220, stagger: true, staggerDir: 1 });
+            }
             if (bStone > 0) dims.push({ id: 'vl_stone_' + wid, type: 'dim', layer: 'KichThuoc', isElevEnt: true, zone: 'kitchen', x1: lx, y1: baseWallY + b.h, x2: lx, y2: bTopWithStone, extOffset: 220, stagger: true });
             dims.push({ id: 'vl_btot_' + wid, type: 'dim', layer: 'KichThuoc', isElevEnt: true, zone: 'kitchen', x1: lx, y1: baseWallY, x2: lx, y2: bTopWithStone, extOffset: 480 });
           }
@@ -5266,12 +5942,17 @@
 
   // ==================== EXPORT DXF (AC1009 / R12) ====================
   function exportDXF() {
+    render(); // Ensure lastProjectedElevCabs is fresh
     const lines = [
       '0', 'SECTION', '2', 'HEADER',
       '9', '$ACADVER', '1', 'AC1009',
-      '9', '$INSUNITS', '70', '4', // 4 = Millimeters
+      '9', '$INSUNITS', '70', '4',
       '0', 'ENDSEC',
       '0', 'SECTION', '2', 'TABLES',
+      '0', 'TABLE', '2', 'LTYPE', '70', '2',
+      '0', 'LTYPE', '2', 'CONTINUOUS', '70', '0', '3', 'Solid line', '72', '65', '73', '0', '40', '0.0',
+      '0', 'LTYPE', '2', 'DASHED', '70', '0', '3', 'Dashed __ __ __', '72', '65', '73', '2', '40', '15.0', '49', '10.0', '49', '-5.0',
+      '0', 'ENDTAB',
       '0', 'TABLE', '2', 'LAYER', '70', String(Object.keys(LAYERS).length)
     ];
     for (const [lname, lobj] of Object.entries(LAYERS)) {
@@ -5279,50 +5960,135 @@
     }
     lines.push('0', 'ENDTAB', '0', 'ENDSEC', '0', 'SECTION', '2', 'ENTITIES');
 
-    const pushLine = (layer, x1, y1, x2, y2) => {
-      lines.push('0', 'LINE', '8', layer, '10', x1.toFixed(2), '20', y1.toFixed(2), '30', '0', '11', x2.toFixed(2), '21', y2.toFixed(2), '31', '0');
+    const seenSegs = new Set();
+    const pushLine = (layer, x1, y1, x2, y2, dashed = false) => {
+      if (!isFinite(x1) || !isFinite(y1) || !isFinite(x2) || !isFinite(y2)) return;
+      if (Math.hypot(x2 - x1, y2 - y1) < 0.2) return;
+      const k = `${layer}|${dashed ? 1 : 0}|${x1.toFixed(1)},${y1.toFixed(1)}-${x2.toFixed(1)},${y2.toFixed(1)}`;
+      if (seenSegs.has(k)) return;
+      seenSegs.add(k);
+      lines.push('0', 'LINE', '8', layer, '6', dashed ? 'DASHED' : 'CONTINUOUS', '10', x1.toFixed(2), '20', y1.toFixed(2), '30', '0', '11', x2.toFixed(2), '21', y2.toFixed(2), '31', '0');
+    };
+    const pushText = (layer, x, y, txt, ht = 85, rot = 0) => {
+      const s = String(txt == null ? '' : txt).trim();
+      if (!s || !isFinite(x) || !isFinite(y)) return;
+      lines.push('0', 'TEXT', '8', layer, '10', x.toFixed(2), '20', y.toFixed(2), '30', '0', '40', String(Math.max(20, ht)), '50', String(rot), '1', s);
     };
 
-    for (const ent of state.entities) {
-      const layer = ent.layer || '0';
-      if (ent.type === 'line') {
-        pushLine(layer, ent.x1, ent.y1, ent.x2, ent.y2);
-      } else if (ent.type === 'dim') {
-        const g = getDimGeometry(ent);
-        const dist = g.dist;
-        if (dist >= 1) {
-          const { d1x, d1y, d2x, d2y, ux, uy, nx, ny } = g;
-          pushLine(layer, d1x - ux * 50, d1y - uy * 50, d2x + ux * 50, d2y + uy * 50);
-          if (g.hasExt) {
-            pushLine(layer, ent.x1 + g.extDir1X * 30, ent.y1 + g.extDir1Y * 30, d1x + g.extDir1X * 55, d1y + g.extDir1Y * 55);
-            pushLine(layer, ent.x2 + g.extDir2X * 30, ent.y2 + g.extDir2Y * 30, d2x + g.extDir2X * 55, d2y + g.extDir2Y * 55);
+    // Canvas-compatible DXF recorder proxy (1:1 millimeters)
+    const makeDxfCtx = () => {
+      let curLayer = '0';
+      let curDash = [];
+      let subPaths = [];
+      let curPt = null;
+      let startPt = null;
+      let tfStack = [];
+      let tx = 0, ty = 0, rotRad = 0;
+      const xform = (x, y) => {
+        const c = Math.cos(rotRad), s = Math.sin(rotRad);
+        return { x: tx + x * c - y * s, y: ty + x * s + y * c };
+      };
+      const proxy = {
+        _pdfBlack: true,
+        _isDxfRecorder: true,
+        setLayer(l) { curLayer = l || '0'; },
+        save() { tfStack.push({ dash: [...curDash], tx, ty, rotRad, layer: curLayer }); },
+        restore() {
+          const st = tfStack.pop();
+          if (st) { curDash = st.dash; tx = st.tx; ty = st.ty; rotRad = st.rotRad; curLayer = st.layer; }
+        },
+        translate(dx, dy) {
+          const p = xform(dx, dy);
+          tx = p.x; ty = p.y;
+        },
+        rotate(a) { rotRad -= a; }, // canvas Y-down vs world Y-up
+        scale() {},
+        setLineDash(arr) { curDash = Array.isArray(arr) ? arr : []; },
+        beginPath() { subPaths = []; curPt = null; startPt = null; },
+        moveTo(x, y) {
+          const p = xform(x, y);
+          curPt = p; startPt = p;
+        },
+        lineTo(x, y) {
+          const p = xform(x, y);
+          if (curPt) subPaths.push([curPt, p]);
+          curPt = p;
+        },
+        closePath() {
+          if (curPt && startPt) subPaths.push([curPt, startPt]);
+          curPt = startPt;
+        },
+        rect(x, y, w, h) {
+          const p0 = xform(x, y), p1 = xform(x + w, y), p2 = xform(x + w, y + h), p3 = xform(x, y + h);
+          subPaths.push([p0, p1], [p1, p2], [p2, p3], [p3, p0]);
+        },
+        arc(cx, cy, r, a0, a1) {
+          const steps = 20;
+          let prev = null;
+          for (let i = 0; i <= steps; i++) {
+            const a = a0 + ((a1 - a0) * i) / steps;
+            const p = xform(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+            if (prev) subPaths.push([prev, p]);
+            prev = p;
           }
-          const tx = (ux + nx) * 0.707 * 45, ty = (uy + ny) * 0.707 * 45;
-          pushLine(layer, d1x - tx, d1y - ty, d1x + tx, d1y + ty);
-          pushLine(layer, d2x - tx, d2y - ty, d2x + tx, d2y + ty);
-          const mx = (d1x + d2x) / 2 + nx * 35, my = (d1y + d2y) / 2 + ny * 35;
-          lines.push('0', 'TEXT', '8', layer, '10', mx.toFixed(2), '20', my.toFixed(2), '30', '0', '40', '85', '1', String(dist));
-        }
-      } else if (ent.type === 'rect' || ent.type === 'cabinet' || ent.type === 'kitchen_item') {
-        const pts = getRectCorners(ent);
-        for (let i = 0; i < 4; i++) {
-          const a = pts[i], b = pts[(i + 1) % 4];
-          pushLine(layer, a.x, a.y, b.x, b.y);
-        }
+        },
+        stroke() {
+          const isD = curDash && curDash.length > 0;
+          for (const [a, b] of subPaths) pushLine(curLayer, a.x, a.y, b.x, b.y, isD);
+        },
+        fill() {},
+        strokeRect(x, y, w, h) { this.beginPath(); this.rect(x, y, w, h); this.stroke(); },
+        fillRect() {},
+        fillText(txt, x, y) {
+          const p = xform(x, y);
+          const deg = ((rotRad * 180) / Math.PI) || 0;
+          pushText(curLayer, p.x, p.y, txt, 65, deg);
+        },
+        measureText(txt) { return { width: String(txt || '').length * 45 }; },
+        strokeStyle: '#000000', fillStyle: '#000000', lineWidth: 1, font: '10px Inter', textAlign: 'left', textBaseline: 'alphabetic'
+      };
+      return proxy;
+    };
+
+    const toDxfWorld = (wx, wy) => ({ x: wx, y: wy });
+    toDxfWorld._scale = 0.25;
+    const dxfCtx = makeDxfCtx();
+
+    // 1) All entities on Plan & Elevation frames (walls, hatches, texts, dims, kitchen_items, cabinets)
+    for (const ent of state.entities) {
+      dxfCtx.setLayer(ent.layer || '0');
+      if (ent.type === 'text') {
+        pushText(ent.layer || 'GhiChu', ent.x, ent.y, ent.text || '', ent.height || 100, 0);
       } else if (ent.type === 'circle') {
-        lines.push('0', 'CIRCLE', '8', layer, '10', ent.cx.toFixed(2), '20', ent.cy.toFixed(2), '30', '0', '40', ent.r.toFixed(2));
-      } else if (ent.type === 'text') {
-        lines.push('0', 'TEXT', '8', layer, '10', ent.x.toFixed(2), '20', ent.y.toFixed(2), '30', '0', '40', String(ent.height || 100), '1', ent.text || '');
-      } else if (ent.type === 'hatch') {
-        const segs = generateHatchSegments(ent.poly, ent.pattern, ent.scale);
-        for (const s of segs) pushLine(layer, s.x1, s.y1, s.x2, s.y2);
+        lines.push('0', 'CIRCLE', '8', ent.layer || '0', '10', ent.cx.toFixed(2), '20', ent.cy.toFixed(2), '30', '0', '40', ent.r.toFixed(2));
+      } else {
+        drawEntityOnCtx(dxfCtx, ent, toDxfWorld, false, 'plan');
       }
+    }
+
+    // 2) All projected Elevation cabinets (doors, swing lines, handles, drawers, oven, fridge, sink faucet, plinth, stone, ốp hồi, phào)
+    if (Array.isArray(lastProjectedElevCabs) && lastProjectedElevCabs.length > 0) {
+      computePlinthMerges(lastProjectedElevCabs.map(i => i.cab));
+      for (const item of lastProjectedElevCabs) {
+        dxfCtx.setLayer(item.cab.layer || 'TuBep');
+        drawCabinet2D(dxfCtx, item.cab, toDxfWorld, false, 'elevation');
+      }
+    }
+
+    // 3) All Auto-CutDims on Plan & Elevation
+    const _allElevW = state.entities.filter(e => e.elevWallId);
+    const _elevSplitY = _allElevW.length > 0 ? Math.max(..._allElevW.map(ew => ew.y + (ew.h || 2700))) + 350 : 0;
+    const planCabs = state.entities.filter(e => e.type === 'cabinet' && !e.syncedTallRef && (_elevSplitY === 0 || e.y > _elevSplitY));
+    const autoDims = computeCabinetAutoCutdims(planCabs, lastProjectedElevCabs || []);
+    for (const d of autoDims) {
+      dxfCtx.setLayer(d.layer || 'KichThuoc');
+      drawEntityOnCtx(dxfCtx, d, toDxfWorld, false, 'plan');
     }
 
     lines.push('0', 'ENDSEC', '0', 'EOF');
     const blob = new Blob([lines.join('\n')], { type: 'application/dxf' });
     const fname = `CAD2DNB_BanVe_${Date.now()}.dxf`;
-    exportFileUniversal(blob, fname, 'application/dxf', 'Đã xuất file DXF (đơn vị mm)');
+    exportFileUniversal(blob, fname, 'application/dxf', 'Đã xuất đầy đủ bản vẽ DXF (Mặt bằng + Mặt đứng + Dim)');
   }
 
   // ==================== EXPORT PDF (A4 / A3 + 4-CELL TITLE BLOCK) ====================
@@ -5343,7 +6109,7 @@
     const pageW = paper === 'a3' ? 420 : 297;
     const pageH = paper === 'a3' ? 297 : 210;
     const isMobileWeb = !!(window.Capacitor || /Android|iPhone|iPad/i.test(navigator.userAgent));
-    const ppm = isMobileWeb ? (paper === 'a3' ? 7 : 9) : (paper === 'a3' ? 11 : 14);
+    const ppm = isMobileWeb ? (paper === 'a3' ? 6 : 8) : (paper === 'a3' ? 8.5 : 10.5);
 
     // Collect projected Elevation cabinets & Auto Cutdims
     const planCabs = state.entities.filter(e => e.type === 'cabinet' && e.y > 0);
@@ -5483,7 +6249,7 @@
     }
 
     const { jsPDF } = window.jspdf;
-    const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: paper });
+    const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: paper, compress: true });
 
     pages.forEach((pg, pgIdx) => {
       if (pgIdx > 0) doc.addPage(paper, 'landscape');
@@ -5506,7 +6272,7 @@
       octx.strokeRect(m, m, innerW, innerH);
 
       // 4-cell CAD title block at bottom
-      const tbH = 26 * ppm;
+      const tbH = 30 * ppm;
       const tbY = oc.height - m - tbH;
       octx.fillStyle = '#ffffff';
       octx.fillRect(m, tbY, innerW, tbH);
@@ -5518,15 +6284,48 @@
       for (let i = 1; i < 4; i++) {
         octx.beginPath(); octx.moveTo(m + colW * i, tbY); octx.lineTo(m + colW * i, tbY + tbH); octx.stroke();
       }
+      const drawWrappedCellText = (text, x, y, maxW, fontWeight, fontSizePx, lineH, maxLines = 2) => {
+        const str = String(text || '').trim();
+        if (!str) return;
+        octx.font = `${fontWeight} ${Math.round(fontSizePx)}px Inter, sans-serif`;
+        const words = str.split(/\s+/);
+        const linesOut = [];
+        let cur = '';
+        for (const w of words) {
+          const test = cur ? (cur + ' ' + w) : w;
+          if (octx.measureText(test).width <= maxW || !cur) {
+            cur = test;
+          } else {
+            linesOut.push(cur);
+            cur = w;
+            if (linesOut.length >= maxLines) break;
+          }
+        }
+        if (cur && linesOut.length < maxLines) linesOut.push(cur);
+        else if (cur && linesOut.length === maxLines) {
+          let last = linesOut[maxLines - 1];
+          while (octx.measureText(last + '…').width > maxW && last.length > 3) last = last.slice(0, -1);
+          if (words.join(' ') !== linesOut.join(' ')) linesOut[maxLines - 1] = last + '…';
+        }
+        linesOut.forEach((ln, li) => {
+          octx.fillText(ln, x, y + li * lineH, maxW);
+        });
+      };
       const drawCell = (idx, title, line1, line2) => {
-        const cx = m + idx * colW + 8;
-        octx.font = `bold ${Math.round(3.0 * ppm)}px Inter, sans-serif`;
+        const cellX = m + idx * colW;
+        const padX = Math.max(8, 3 * ppm);
+        const maxW = Math.max(40, colW - padX * 2);
+        const cx = cellX + padX;
+        octx.save();
+        octx.beginPath();
+        octx.rect(cellX + 2, tbY + 2, colW - 4, tbH - 4);
+        octx.clip();
         octx.fillStyle = '#000000';
-        octx.fillText(title, cx, tbY + 6 * ppm);
-        octx.font = `bold ${Math.round(3.3 * ppm)}px Inter, sans-serif`;
-        octx.fillText(line1, cx, tbY + 13 * ppm);
-        octx.font = `normal ${Math.round(2.8 * ppm)}px Inter, sans-serif`;
-        octx.fillText(line2, cx, tbY + 20 * ppm);
+        octx.font = `bold ${Math.round(2.8 * ppm)}px Inter, sans-serif`;
+        octx.fillText(title, cx, tbY + 5.5 * ppm, maxW);
+        drawWrappedCellText(line1, cx, tbY + 11.8 * ppm, maxW, 'bold', 3.0 * ppm, 3.6 * ppm, 1);
+        drawWrappedCellText(line2, cx, tbY + 18.2 * ppm, maxW, 'normal', 2.55 * ppm, 3.6 * ppm, 2);
+        octx.restore();
       };
       drawCell(0, 'ĐƠN VỊ THIẾT KẾ', company, `Trang ${pgIdx + 1}/${pages.length}`);
       drawCell(1, 'CHỦ ĐẦU TƯ & HẠNG MỤC', investor, `${project} — ${pg.title}`);
@@ -5567,18 +6366,32 @@
       }
       state.showCarcassOnly = prevCarcassFlag;
 
-      if (isMobileWeb) {
-        doc.addImage(oc.toDataURL('image/jpeg', 0.94), 'JPEG', 0, 0, pageW, pageH);
-      } else {
-        doc.addImage(oc.toDataURL('image/png'), 'PNG', 0, 0, pageW, pageH);
-      }
+      doc.addImage(oc.toDataURL('image/jpeg', isMobileWeb ? 0.84 : 0.88), 'JPEG', 0, 0, pageW, pageH, undefined, 'MEDIUM');
       oc.width = 1; oc.height = 1;
     });
 
+    let totalOutPages = pages.length;
+    const includeBomEl = document.getElementById('pdfIncludeBom');
+    if (includeBomEl && includeBomEl.checked && typeof appendBomPagesToPdf === 'function') {
+      const bomDoorMat = (document.getElementById('pdfDoorMaterial')?.value || '').trim() || 'Chốt sau';
+      const bomDoorCol = (document.getElementById('pdfDoorColor')?.value || '').trim() || 'Chốt sau';
+      const bomGap = Number(document.getElementById('pdfDoorGap')?.value || 2);
+      const bomCarcass = (document.getElementById('excelCarcassMaterial')?.value || '').trim() || 'MDF chống ẩm Melamine — Chốt sau';
+      const bomNote = (document.getElementById('excelNote')?.value || '').trim();
+      const addedBom = appendBomPagesToPdf(doc, paper, {
+        doorMaterial: bomDoorMat,
+        doorColor: bomDoorCol,
+        carcassMaterial: bomCarcass,
+        doorGap: bomGap,
+        note: bomNote
+      }, pages.length > 0);
+      totalOutPages += (addedBom || 0);
+    }
+
     const pdfBlob = doc.output('blob');
-    const pdfName = `CAD2DNB_BanVe_${paper.toUpperCase()}_${Date.now()}.pdf`;
+    const pdfName = `CAD2DNB_BanVe_BocCanh_${paper.toUpperCase()}_${Date.now()}.pdf`;
     document.getElementById('pdfModal').classList.add('hidden');
-    exportFileUniversal(pdfBlob, pdfName, 'application/pdf', `Đã xuất PDF ${pages.length} trang`, exportMode);
+    exportFileUniversal(pdfBlob, pdfName, 'application/pdf', `Đã xuất PDF ${totalOutPages} trang (kèm Bóc cánh)`, exportMode);
     } catch (err) {
       console.error('generatePDF error:', err);
       showToast('Lỗi xuất PDF: ' + (err && err.message ? err.message : 'Không đủ bộ nhớ'));
@@ -5701,8 +6514,9 @@
     let placedW = spec.w;
     let placedH = spec.h;
     let autoFittedW = false;
-    const leftFiller = (spec.fillerSide === 'left' || spec.fillerSide === 'both') ? (spec.fillerW || 35) : 0;
-    const rightFiller = (spec.fillerSide === 'right' || spec.fillerSide === 'both') ? (spec.fillerW || 35) : 0;
+    const specMargins = getCabinetLateralMargins({ type: 'cabinet', ...spec });
+    const leftFiller = specMargins.left;
+    const rightFiller = specMargins.right;
     const kEW = state.entities.filter(e => e.zone === 'kitchen' && e.elevWallId);
     const zEW = state.entities.filter(e => e.zone === targetZone && e.elevWallId);
     const bWall = (zEW.length ? zEW : kEW).find(ew => Math.abs(ew.planDirDeg || 0) < 15) || (zEW[0] || kEW[0]);
@@ -5714,15 +6528,24 @@
 
     const blockingCabs = state.entities.filter(e => {
       if (e.isSample || e.y <= _elevSplit) return false;
-      if (e.type !== 'cabinet' && !(e.type === 'kitchen_item' && e.subtype === 'fridge')) return false;
+      const isColRect = e.type === 'rect' && !e.isFrame && !e.elevWallId && (e.layer === 'KienTruc' || /cột|hộp/i.test(e.name || ''));
+      if (e.type !== 'cabinet' && !(e.type === 'kitchen_item' && e.subtype === 'fridge') && !isColRect) return false;
       const b = getEntityBBox(e);
       if (targetZone && (b.minX < zoneMinX - 300 || b.minX > zoneMaxX + 300)) return false;
-      if (e.type === 'kitchen_item') return true;
+      if (isColRect && b.maxY < backWallY - spec.d - 20) return false;
+      if (e.type === 'kitchen_item' || isColRect) return true;
       const isFloorBlocker = e.category === 'tall' || e.category === 'appliance_tower' || e.category === 'fridge_cab';
       return getTierGroup(e.category) === getTierGroup(spec.category) || isFloorBlocker;
     }).map(e => {
       const b = getEntityBBox(e);
-      return { minX: b.minX, maxX: b.maxX };
+      let minX = b.minX, maxX = b.maxX;
+      if (e.type === 'cabinet') {
+        const em = getCabinetLateralMargins(e);
+        const cosA = Math.cos((e.angle || 0) * Math.PI / 180);
+        if (cosA >= 0) { minX -= em.left; maxX += em.right; }
+        else { minX -= em.right; maxX += em.left; }
+      }
+      return { minX, maxX };
     }).sort((a, b) => a.minX - b.minX);
 
     if (targetZone || blockingCabs.length > 0) {
@@ -5744,9 +6567,14 @@
       }
       cx = chosenX;
       cy = backWallY - spec.d;
-      if (isFinite(chosenAvail) && chosenAvail >= 150 && chosenAvail < placedW) {
-        placedW = Math.round(chosenAvail);
-        autoFittedW = true;
+      if (isFinite(chosenAvail) && chosenAvail >= 120) {
+        if (chosenAvail < placedW) {
+          placedW = Math.round(chosenAvail);
+          autoFittedW = true;
+        } else if (chosenAvail > placedW && (chosenAvail - placedW) <= 100) {
+          placedW = Math.round(chosenAvail);
+          autoFittedW = true;
+        }
       }
     }
     if (spec.category === 'top' && surveyState.ceilingH > 2200) {
@@ -5793,7 +6621,17 @@
       appTopDoor: spec.appTopDoor || '2-door',
       appBotShelves: spec.appBotShelves || 0,
       appTopShelves: spec.appTopShelves !== undefined ? spec.appTopShelves : 1,
-      doorH: spec.doorH || (spec.h - 130),
+      doorH: (() => {
+        const ht = spec.handleType || (document.getElementById('libDefaultHandleType')?.value || 'standard');
+        const fs = spec.faceStyle || 'solid';
+        if ((spec.category === 'base' || spec.category === 'corner_l') && ht === 'bevel_wood' && fs !== 'glass' && !spec._customDoorH) {
+          const lg = spec.legH !== undefined ? spec.legH : 100;
+          const stT = spec.stoneThick !== undefined ? spec.stoneThick : 20;
+          const stL = stT > 0 ? Math.max(0, spec.stoneLip !== undefined ? spec.stoneLip : 20) : 0;
+          return Math.max(80, placedH - lg - stL - 25);
+        }
+        return spec.doorH || (placedH - 130);
+      })(),
       shelves: spec.shelves || 0,
       shelfMode: spec.shelfMode || 'even',
       shelfHeights: spec.shelfHeights || [400, 800, 1200, 1600, 1900],
@@ -5805,6 +6643,26 @@
       hoodType: spec.hoodType,
       hoodFaceH: spec.hoodFaceH,
       glassFrameW: spec.glassFrameW || 45,
+      handleType: spec.handleType || (document.getElementById('libDefaultHandleType')?.value || 'standard'),
+      handleLen: spec.handleLen || (document.getElementById('libDefaultHandleLen')?.value || 'auto'),
+      woodRailH: spec.woodRailH || 74,
+      drawerRailH: spec.drawerRailH || 60,
+      isSharedCarcass: !!spec.isSharedCarcass,
+      divThick: spec.divThick || 20,
+      bays: (spec.isSharedCarcass && Array.isArray(spec.bays) && spec.bays.length > 0) ? (() => {
+        const divT = spec.divThick || 20;
+        const n = spec.bays.length;
+        const oldClear = spec.bays.reduce((s, b) => s + Math.max(40, b.clearW || 400), 0);
+        const newClear = Math.max(40 * n, placedW - (n + 1) * divT);
+        let used = 0;
+        return spec.bays.map((b, idx) => {
+          const cw = (idx === n - 1)
+            ? Math.max(40, newClear - used)
+            : Math.max(40, Math.round((Math.max(40, b.clearW || 400) / Math.max(1, oldClear)) * newClear));
+          used += cw;
+          return { ...b, clearW: cw };
+        });
+      })() : undefined,
       doorType: (() => {
         const dt = spec.doorType || '2-door';
         const isSwing = ['2-door', '3-left-pair', '3-right-pair', '1-left', '1-right'].includes(dt);
@@ -5927,7 +6785,1222 @@
   });
 
   document.getElementById('btnExportDxf').addEventListener('click', exportDXF);
-  document.getElementById('btnOpenPdfModal').addEventListener('click', () => document.getElementById('pdfModal').classList.remove('hidden'));
+  
+  // ==================== PURE-JS .XLSX GENERATOR (OFFLINE-SAFE) ====================
+  function _crc32(bytes) {
+    let crc = 0xFFFFFFFF;
+    for (let i = 0; i < bytes.length; i++) {
+      crc ^= bytes[i];
+      for (let j = 0; j < 8; j++) crc = (crc >>> 1) ^ (crc & 1 ? 0xEDB88320 : 0);
+    }
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function _zipStore(entries) {
+    const enc = new TextEncoder();
+    const localParts = [];
+    const centralParts = [];
+    let offset = 0;
+    const now = new Date();
+    const dosTime = ((now.getHours() & 0x1F) << 11) | ((now.getMinutes() & 0x3F) << 5) | ((now.getSeconds() >> 1) & 0x1F);
+    const dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 0x7F) << 9) | (((now.getMonth() + 1) & 0x0F) << 5) | (now.getDate() & 0x1F);
+
+    for (const ent of entries) {
+      const nameBytes = enc.encode(ent.name);
+      const dataBytes = typeof ent.data === 'string' ? enc.encode(ent.data) : ent.data;
+      const crc = _crc32(dataBytes);
+      const size = dataBytes.length;
+
+      const lh = new Uint8Array(30 + nameBytes.length);
+      const lv = new DataView(lh.buffer);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 0x0800, true); // UTF-8
+      lv.setUint16(8, 0, true); // Store
+      lv.setUint16(10, dosTime, true);
+      lv.setUint16(12, dosDate, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, size, true);
+      lv.setUint32(22, size, true);
+      lv.setUint16(26, nameBytes.length, true);
+      lv.setUint16(28, 0, true);
+      lh.set(nameBytes, 30);
+      localParts.push(lh, dataBytes);
+
+      const ch = new Uint8Array(46 + nameBytes.length);
+      const cv = new DataView(ch.buffer);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, dosTime, true);
+      cv.setUint16(14, dosDate, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, size, true);
+      cv.setUint32(24, size, true);
+      cv.setUint16(28, nameBytes.length, true);
+      cv.setUint16(30, 0, true);
+      cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true);
+      cv.setUint16(36, 0, true);
+      cv.setUint32(38, 0, true);
+      cv.setUint32(42, offset, true);
+      ch.set(nameBytes, 46);
+      centralParts.push(ch);
+
+      offset += lh.length + size;
+    }
+
+    const centralSize = centralParts.reduce((s, a) => s + a.length, 0);
+    const eocd = new Uint8Array(22);
+    const ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(4, 0, true);
+    ev.setUint16(6, 0, true);
+    ev.setUint16(8, entries.length, true);
+    ev.setUint16(10, entries.length, true);
+    ev.setUint32(12, centralSize, true);
+    ev.setUint32(16, offset, true);
+    ev.setUint16(20, 0, true);
+
+    return new Blob([...localParts, ...centralParts, eocd], {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    });
+  }
+
+  function _xmlEsc(v) {
+    return String(v == null ? '' : v)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;');
+  }
+
+  function _colName(idx0) {
+    let n = idx0 + 1, s = '';
+    while (n > 0) {
+      const r = (n - 1) % 26;
+      s = String.fromCharCode(65 + r) + s;
+      n = Math.floor((n - 1) / 26);
+    }
+    return s;
+  }
+
+  function buildXlsxBlob(sheets) {
+    // Style indices:
+    // 0: default (border, wrap)
+    // 1: title (bold 13pt, navy text)
+    // 2: meta label (bold, light slate fill, border)
+    // 3: table header (bold white on #0F172A, center, border)
+    // 4: total row (bold on #E2E8F0, border)
+    // 5: integer (#,##0, border)
+    // 6: decimal (0.00, border)
+    // 7: total integer (#,##0, bold on #E2E8F0, border)
+    // 8: total decimal (0.00, bold on #E2E8F0, border)
+    const sst = [];
+    const sstMap = new Map();
+    const getSst = (str) => {
+      const s = String(str == null ? '' : str);
+      if (sstMap.has(s)) return sstMap.get(s);
+      const id = sst.length;
+      sst.push(s);
+      sstMap.set(s, id);
+      return id;
+    };
+
+    const sheetXmls = sheets.map((sh) => {
+      const colWidths = [];
+      const rowXmls = [];
+      sh.rows.forEach((row, rIdx) => {
+        const rNum = rIdx + 1;
+        let cellsXml = '';
+        row.forEach((cell, cIdx) => {
+          const ref = _colName(cIdx) + rNum;
+          let val = cell;
+          let style = 0;
+          let isFormula = false;
+          if (cell && typeof cell === 'object' && !Array.isArray(cell)) {
+            val = cell.v;
+            style = cell.s !== undefined ? cell.s : 0;
+            if (cell.f) isFormula = true;
+          }
+          const txtLen = isFormula ? 10 : String(val == null ? '' : val).length;
+          colWidths[cIdx] = Math.min(48, Math.max(colWidths[cIdx] || 10, txtLen + 3));
+
+          if (isFormula) {
+            cellsXml += `<c r="${ref}" s="${style}"><f>${_xmlEsc(cell.f)}</f></c>`;
+          } else if (typeof val === 'number' && Number.isFinite(val)) {
+            cellsXml += `<c r="${ref}" s="${style}"><v>${val}</v></c>`;
+          } else {
+            const sid = getSst(val);
+            cellsXml += `<c r="${ref}" t="s" s="${style}"><v>${sid}</v></c>`;
+          }
+        });
+        const ht = rIdx === 0 ? ' ht="24" customHeight="1"' : (sh.headerRowIdx === rIdx ? ' ht="24" customHeight="1"' : '');
+        rowXmls.push(`<row r="${rNum}"${ht}>${cellsXml}</row>`);
+      });
+
+      const colsXml = colWidths.length
+        ? `<cols>${colWidths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('')}</cols>`
+        : '';
+      const mergesXml = (sh.merges && sh.merges.length)
+        ? `<mergeCells count="${sh.merges.length}">${sh.merges.map(m => `<mergeCell ref="${m}"/>`).join('')}</mergeCells>`
+        : '';
+
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+        `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">` +
+        colsXml +
+        `<sheetData>${rowXmls.join('')}</sheetData>` +
+        mergesXml +
+        `</worksheet>`;
+    });
+
+    const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <fonts count="4">
+    <font><sz val="10"/><name val="Arial"/></font>
+    <font><b/><sz val="13"/><color rgb="FF0F172A"/><name val="Arial"/></font>
+    <font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/></font>
+    <font><b/><sz val="10"/><color rgb="FF0F172A"/><name val="Arial"/></font>
+  </fonts>
+  <fills count="5">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFF1F5F9"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF0F172A"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFE2E8F0"/></patternFill></fill>
+  </fills>
+  <borders count="2">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+    <border><left style="thin"><color rgb="FFCBD5E1"/></left><right style="thin"><color rgb="FFCBD5E1"/></right><top style="thin"><color rgb="FFCBD5E1"/></top><bottom style="thin"><color rgb="FFCBD5E1"/></bottom><diagonal/></border>
+  </borders>
+  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+  <cellXfs count="9">
+    <xf xfId="0" numFmtId="0" fontId="0" fillId="0" borderId="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>
+    <xf xfId="0" numFmtId="0" fontId="1" fillId="0" borderId="0" applyFont="1" applyAlignment="1"><alignment vertical="center"/></xf>
+    <xf xfId="0" numFmtId="0" fontId="3" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>
+    <xf xfId="0" numFmtId="0" fontId="2" fillId="3" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf xfId="0" numFmtId="0" fontId="3" fillId="4" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>
+    <xf xfId="0" numFmtId="3" fontId="0" fillId="0" borderId="1" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf xfId="0" numFmtId="2" fontId="0" fillId="0" borderId="1" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf xfId="0" numFmtId="3" fontId="3" fillId="4" borderId="1" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf xfId="0" numFmtId="2" fontId="3" fillId="4" borderId="1" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+  </cellXfs>
+  <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
+</styleSheet>`;
+
+    const sstXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+      `<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" count="${sst.length}" uniqueCount="${sst.length}">` +
+      sst.map(s => `<si><t xml:space="preserve">${_xmlEsc(s)}</t></si>`).join('') +
+      `</sst>`;
+
+    const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets>
+    ${sheets.map((s, i) => `<sheet name="${_xmlEsc(s.name.slice(0, 31))}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}
+  </sheets>
+</workbook>`;
+
+    const wbRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  ${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}
+  <Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+  <Relationship Id="rId${sheets.length + 2}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings" Target="sharedStrings.xml"/>
+</Relationships>`;
+
+    const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+    const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+  <Override PartName="/xl/sharedStrings.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml"/>
+  ${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}
+</Types>`;
+
+    const entries = [
+      { name: '[Content_Types].xml', data: contentTypesXml },
+      { name: '_rels/.rels', data: rootRelsXml },
+      { name: 'xl/workbook.xml', data: workbookXml },
+      { name: 'xl/_rels/workbook.xml.rels', data: wbRelsXml },
+      { name: 'xl/styles.xml', data: stylesXml },
+      { name: 'xl/sharedStrings.xml', data: sstXml }
+    ];
+    sheetXmls.forEach((xml, i) => entries.push({ name: `xl/worksheets/sheet${i + 1}.xml`, data: xml }));
+    return _zipStore(entries);
+  }
+
+  // ==================== BOM & BÓC CÁNH COLLECTOR ====================
+  function _doorTypeInfo(dt) {
+    switch (dt) {
+      case '1-left': return { label: '1 cánh mở', swing: 'Mở Trái', count: 1, split: 'w' };
+      case '1-right': return { label: '1 cánh mở', swing: 'Mở Phải', count: 1, split: 'w' };
+      case '2-door': return { label: '2 cánh mở', swing: '1 Trái + 1 Phải', count: 2, split: 'w' };
+      case '3-door': return { label: '3 cánh mở', swing: 'Mở 2 bên', count: 3, split: 'w' };
+      case '3-left-pair': return { label: '3 cánh (Trái + Đôi)', swing: '1 Trái + 1 Đôi', count: 3, split: 'w' };
+      case '3-right-pair': return { label: '3 cánh (Phải + Đôi)', swing: '1 Đôi + 1 Phải', count: 3, split: 'w' };
+      case 'flip-1': return { label: 'Cánh lật đơn', swing: 'Lật lên', count: 1, split: 'h' };
+      case 'piston-flip':
+      case 'blum-lift': return { label: 'Cánh lật đôi (Tay nâng)', swing: 'Lật lên (Tay nâng)', count: 2, split: 'h' };
+      case 'flip-3': return { label: 'Cánh lật 3 tầng', swing: 'Lật lên', count: 3, split: 'h' };
+      case 'drawer-1': return { label: 'Ngăn kéo đơn', swing: 'Trượt ray ngăn kéo', count: 1, split: 'h' };
+      case 'drawer-2': return { label: 'Ngăn kéo 2 tầng', swing: 'Trượt ray ngăn kéo', count: 2, split: 'h' };
+      case 'drawer-3': return { label: 'Ngăn kéo 3 tầng', swing: 'Trượt ray ngăn kéo', count: 3, split: 'h' };
+      case 'rice-bin': return { label: 'Mặt thùng gạo', swing: 'Kéo âm tủ', count: 1, split: 'w' };
+      case 'no-door': return { label: 'Không cánh (Khoang hở)', swing: 'Không cánh', count: 0, split: 'none' };
+      default: return { label: dt || 'Cánh tủ', swing: 'Theo thiết kế', count: 1, split: 'w' };
+    }
+  }
+
+  function _catLabel(cat) {
+    const map = {
+      base: 'Tủ dưới', corner_l: 'Tủ góc dưới (L)', upper: 'Tủ treo trên',
+      corner_l_upper: 'Tủ góc trên (L)', top: 'Tủ kịch trần',
+      fridge_cab: 'Module Tủ lạnh', tall: 'Tủ đứng / Đồ khô',
+      appliance_tower: 'Tủ thiết bị (Lò/VS)'
+    };
+    return map[cat] || cat || 'Module';
+  }
+
+  function _baseRoleLabel(cab) {
+    if (cab.appliance === 'sink' || cab.baseRole === 'sink') return 'Tủ chậu rửa (+ Vòi cổ ngỗng)';
+    if (cab.appliance === 'hob' || cab.baseRole === 'hob') return 'Tủ bếp từ';
+    if (cab.appliance === 'hood' || cab.category === 'upper' && /hút/i.test(cab.name || '')) {
+      return cab.hoodType === 'angled' ? 'Tủ hút mùi (Hút vát)' : 'Tủ hút mùi (Chữ T)';
+    }
+    if (cab.category === 'fridge_cab') return 'Module Tủ lạnh';
+    const rMap = {
+      rice: 'Tủ thùng gạo', spice: 'Tủ giá gia vị', knife: 'Tủ dao thớt',
+      drawer: 'Tủ ngăn kéo', pot_bowl: 'Tủ xoong nồi / Bát đĩa'
+    };
+    return rMap[cab.baseRole] || 'Tủ khoang tiêu chuẩn';
+  }
+
+  function collectCabinetBomData(opts) {
+    render(); // Ensure lastProjectedElevCabs is fresh
+    const gap = Math.max(0, Number(opts.doorGap) || 0);
+    const doorMat = (opts.doorMaterial || '').trim() || 'Chốt sau';
+    const doorColor = (opts.doorColor || '').trim() || 'Chốt sau';
+    const carcassMat = (opts.carcassMaterial || '').trim() || 'MDF chống ẩm Melamine — Chốt sau';
+    const extraNote = (opts.note || '').trim();
+
+    const _allElevW = state.entities.filter(e => e.elevWallId);
+    const _elevSplitY = _allElevW.length > 0 ? Math.max(..._allElevW.map(ew => ew.y + (ew.h || 2700))) + 350 : 0;
+    const planCabs = state.entities.filter(e => e.type === 'cabinet' && !e.syncedTallRef && (_elevSplitY === 0 || e.y > _elevSplitY));
+
+    // Map cabinet ID -> Wall Name & Projected Elev cabs per wall for Plinth/Trim/Stone merges
+    const wallNameMap = new Map();
+    const wallBuckets = new Map();
+    const elevWallLabels = new Map();
+    _allElevW.forEach((ew, idx) => {
+      elevWallLabels.set(ew.elevWallId, ew.label || ew.wallName || `Tường ${String.fromCharCode(65 + idx)}`);
+    });
+    (lastProjectedElevCabs || []).forEach(item => {
+      const wLabel = elevWallLabels.get(item.wallId) || 'Tường bếp';
+      if (item.cab && item.cab.id) wallNameMap.set(item.cab.id, wLabel);
+      if (!wallBuckets.has(wLabel)) wallBuckets.set(wLabel, []);
+      wallBuckets.get(wLabel).push(item.cab);
+    });
+
+    const sourceCabs = planCabs.length > 0 ? planCabs : state.entities.filter(e => e.type === 'cabinet');
+    const doorRows = [];
+    const trimRows = [];
+    const moduleRows = [];
+
+    let sttDoor = 1;
+    let sttMod = 1;
+
+    const pushDoor = (wallName, modName, catName, dt, rawW, rawH, isGlass, glassFrameW, noteStr, cabRef) => {
+      if (rawW <= 0 || rawH <= 0) return;
+      const info = _doorTypeInfo(dt);
+      if (info.count <= 0) return;
+      let leafW = rawW - gap;
+      let leafH = rawH - gap;
+      if (info.split === 'w' && info.count > 1) {
+        leafW = Math.round((rawW - gap * info.count) / info.count);
+        leafH = Math.round(rawH - gap);
+      } else if (info.split === 'h' && info.count > 1) {
+        leafW = Math.round(rawW - gap);
+        leafH = Math.round((rawH - gap * info.count) / info.count);
+      } else {
+        leafW = Math.round(leafW);
+        leafH = Math.round(leafH);
+      }
+      leafW = Math.max(10, leafW);
+      leafH = Math.max(10, leafH);
+      const areaM2 = Number(((leafW * leafH * info.count) / 1000000).toFixed(3));
+      const hType = (cabRef && cabRef.handleType) || 'standard';
+      const isGlassDoor = isGlass || hType === 'cnc_glass' || hType === 'c_glass';
+      const matDisplay = isGlass ? `Cánh kính khung nhôm (viền ${glassFrameW || 45}mm)` : doorMat;
+      const kindDisplay = isGlass ? `${info.label} (Kính)` : info.label;
+
+      let handleDir = 'Mặc định';
+      if (dt === 'rice-bin') handleDir = 'Mặt kéo';
+      else if (hType === 'standard') {
+        handleDir = dt.startsWith('drawer') ? 'Ngang (Giữa ngăn)' : 'Mặc định';
+      } else {
+        const isSwing = ['1-left', '1-right', '2-door', '3-door', '3-left-pair', '3-right-pair'].includes(dt);
+        const isUpperCat = cabRef && ['upper', 'top', 'corner_l_upper', 'fridge_cab'].includes(cabRef.category);
+        if (isSwing && (leafH >= 900 || (cabRef && cabRef.category === 'tall'))) {
+          handleDir = 'Nằm dọc (Cạnh đứng)';
+        } else if (dt === 'blum-lift') {
+          handleDir = 'Ngang (Dưới cánh dưới)';
+        } else if (['flip-1', 'piston-flip', 'flip-3'].includes(dt) || isUpperCat || /Khoang trên/i.test(modName)) {
+          handleDir = 'Ngang (Cạnh dưới)';
+        } else {
+          handleDir = 'Ngang (Cạnh trên)';
+        }
+      }
+
+      const glassWVal = isGlassDoor ? { v: Math.max(10, leafW - 4), s: 5 } : '-';
+      const glassHVal = isGlassDoor ? { v: Math.max(10, leafH - 4), s: 5 } : '-';
+
+      doorRows.push([
+        sttDoor++,
+        wallName,
+        modName,
+        catName,
+        kindDisplay,
+        info.swing,
+        handleDir,
+        matDisplay,
+        doorColor,
+        { v: leafW, s: 5 },
+        { v: leafH, s: 5 },
+        glassWVal,
+        glassHVal,
+        { v: info.count, s: 5 },
+        { v: areaM2, s: 6 },
+        noteStr || ''
+      ]);
+    };
+
+    sourceCabs.forEach((cab) => {
+      const W = Math.round(cab.w || 800);
+      const D = Math.round(cab.d || 600);
+      const H = Math.round(cab.h || 840);
+      const wallName = wallNameMap.get(cab.id) || 'Khu vực bếp';
+      const modName = cab.name || _catLabel(cab.category);
+      const catName = _catLabel(cab.category);
+      const isBase = cab.category === 'base' || cab.category === 'corner_l';
+      const isUpperOrTop = cab.category === 'upper' || cab.category === 'top' || cab.category === 'corner_l_upper' || cab.category === 'fridge_cab';
+      const legH = isBase ? (cab.legH === undefined ? 100 : cab.legH) : ((cab.category === 'appliance_tower' || cab.category === 'tall') ? 100 : 0);
+      const boxH = Math.max(100, H - legH);
+      const topTrimH = ((isUpperOrTop || cab.category === 'appliance_tower') && cab.hasTopTrim) ? Math.min(boxH * 0.4, cab.topTrimH || 60) : 0;
+      const doorH = Math.min(boxH, cab.doorH || (boxH - 30));
+      const isGlass = cab.faceStyle === 'glass';
+      const glassFW = cab.glassFrameW || 45;
+      const dt = cab.doorType || '2-door';
+      const isHood = cab.category === 'upper' && (cab.appliance === 'hood' || /hút/i.test(cab.name || ''));
+
+      // 1) Bóc cánh từng loại module
+      if (cab.isSharedCarcass && Array.isArray(cab.bays) && cab.bays.length > 0) {
+        const divT = cab.divThick || 20;
+        cab.bays.forEach((bay, bIdx) => {
+          const cw = Math.max(40, bay.clearW || 400);
+          const dBayW = cw + (bIdx === 0 || bIdx === cab.bays.length - 1 ? divT * 1.5 : divT);
+          pushDoor(wallName, `${modName} (Khoang ${bIdx + 1})`, catName, bay.doorType || '1-left', dBayW, doorH - topTrimH, isGlass, glassFW, [bay.label, cab.handleType === 'cnc_glass' ? 'Tay nắm CNC cánh kính' : (cab.handleType === 'c_glass' ? 'Tay nắm chữ C cánh kính (22mm)' : (cab.handleType === 'bevel_wood' ? (cab.faceStyle === 'glass' ? 'Tay nắm âm vát (Kính)' : 'Tay nắm âm vát cánh gỗ (+Ốp xà 25mm)') : (cab.handleType === 'bar' ? 'Tay nắm thanh' : '')))].filter(Boolean).join(' • '), cab);
+        });
+      } else if (cab.category === 'appliance_tower') {
+        const appSum = (cab.ovenH || 600) + (cab.microH || 390);
+        const availH = Math.max(0, boxH - topTrimH);
+        const botH = Math.max(0, Math.min(availH - appSum, cab.appBotH || 300));
+        const topH = Math.max(0, H - topTrimH - (legH + botH + appSum));
+        if (botH > 20) pushDoor(wallName, `${modName} (Khoang dưới)`, catName, cab.appBotDoor || 'drawer-2', W, botH, isGlass, glassFW, 'Khoang dưới thiết bị', cab);
+        if (topH > 20) pushDoor(wallName, `${modName} (Khoang trên)`, catName, cab.appTopDoor || '2-door', W, topH, isGlass, glassFW, 'Khoang trên thiết bị', cab);
+      } else if (cab.category === 'corner_l' || cab.category === 'corner_l_upper') {
+        const cDoorW = Math.min(W - 50, cab.cornerDoorW || 400);
+        pushDoor(wallName, modName, catName, dt, cDoorW, doorH - topTrimH, isGlass, glassFW, `Góc ${cab.cornerSide === 'right' ? 'Phải' : 'Trái'}`, cab);
+      } else if (isHood) {
+        const hoodHt = cab.hoodType || 't-shape';
+        const defHoodH = hoodHt === 'angled' ? Math.min(doorH - 80, 380) : 60;
+        const canopyH = Math.min(Math.max(40, doorH - 60), Math.max(35, cab.hoodFaceH || defHoodH));
+        const upperDoorH = Math.max(40, doorH - topTrimH - canopyH);
+        if (hoodHt === 'angled') {
+          pushDoor(wallName, `${modName} (Cánh trên hút vát)`, catName, 'flip-1', W, upperDoorH, isGlass, glassFW, `Hút vát ${canopyH}mm ở dưới`, cab);
+        } else {
+          pushDoor(wallName, `${modName} (Cánh che máy hút)`, catName, dt, W, upperDoorH, isGlass, glassFW, `Mặt hút chữ T ${canopyH}mm ở dưới`, cab);
+          doorRows.push([
+            sttDoor++, wallName, `${modName} (Mặt che hút mùi)`, catName, 'Mặt che hút chữ T', 'Cố định', 'Không tay nắm',
+            doorMat, doorColor, { v: Math.max(10, Math.round(W - gap)), s: 5 }, { v: Math.round(canopyH), s: 5 }, '-', '-', { v: 1, s: 5 },
+            { v: Number(((Math.max(10, W - gap) * canopyH) / 1000000).toFixed(3)), s: 6 }, 'Mặt ngang phía dưới tủ hút'
+          ]);
+        }
+      } else {
+        const effDoorH = Math.max(40, doorH - topTrimH);
+        pushDoor(wallName, modName, catName, dt, W, effDoorH, isGlass, glassFW, [cab.innerAcc ? `PK: ${cab.innerAcc}` : '', cab.handleType === 'cnc_glass' ? 'Tay nắm CNC cánh kính' : (cab.handleType === 'c_glass' ? 'Tay nắm chữ C cánh kính (22mm)' : (cab.handleType === 'bevel_wood' ? (cab.faceStyle === 'glass' ? 'Tay nắm âm vát (Kính)' : 'Tay nắm âm vát cánh gỗ (+Ốp xà 25mm)') : (cab.handleType === 'bar' ? 'Tay nắm thanh' : '')))].filter(Boolean).join(' • '), cab);
+      }
+
+      // 2) Tổng hợp Module & Thiết bị (Sheet 3)
+      const spSide = cab.sidePanelSide || 'none';
+      const spType = cab.sidePanelType || 'glass';
+      const spTh = spType === 'glass' ? 5 : (cab.sidePanelThick || 18);
+      const spLabel = spSide === 'none' ? 'Không' : `${spSide === 'both' ? '2 bên' : (spSide === 'left' ? 'Trái' : 'Phải')} (${spType === 'glass' ? 'Kính 5mm' : 'Gỗ/Nhôm ' + spTh + 'mm'})`;
+      const fSide = cab.fillerSide || 'none';
+      const fLabel = fSide === 'none' ? 'Không' : `${fSide === 'both' ? '2 bên' : (fSide === 'left' ? 'Trái' : 'Phải')} (${cab.fillerW || 35}mm)`;
+      const stoneH = isBase ? (cab.stoneThick !== undefined ? cab.stoneThick : 20) : 0;
+      const elevBot = isBase ? 0 : (cab.elevFromFloor !== undefined ? cab.elevFromFloor : (cab.category === 'fridge_cab' ? 1870 : (cab.category === 'top' ? 2160 : (cab.category === 'upper' || cab.category === 'corner_l_upper' ? 1460 : 0))));
+
+      moduleRows.push([
+        sttMod++,
+        wallName,
+        modName,
+        catName,
+        { v: W, s: 5 },
+        { v: D, s: 5 },
+        { v: H, s: 5 },
+        { v: Math.round(elevBot), s: 5 },
+        legH > 0 ? `${(cab.legStyle || 'plinth') === 'legs' ? 'Chân tăng' : 'Phào chân'} ${legH}mm` : 'Không',
+        stoneH > 0 ? `Đá ${stoneH}mm (Lợi ${cab.stoneLip !== undefined ? cab.stoneLip : 20}mm)` : 'Không',
+        _baseRoleLabel(cab),
+        `${_doorTypeInfo(dt).label} — ${_doorTypeInfo(dt).swing}${isGlass ? ' (Cánh kính)' : ''}`,
+        `${cab.shelves || 0} đợt${cab.innerAcc ? ' • ' + cab.innerAcc : ''}`,
+        spLabel,
+        fLabel,
+        topTrimH > 0 ? `Phào nóc ${topTrimH}mm` : 'Không',
+        cab.note || ''
+      ]);
+
+      // Individual Ốp hồi & Phào bù (Sheet 2)
+      if (spSide !== 'none' && spTh > 0) {
+        const maxSpH = cab.category === 'fridge_cab' ? (elevBot + H) : H;
+        const spH = Math.round(Math.min(maxSpH, Math.max(50, cab.sidePanelH || maxSpH)));
+        const spCnt = spSide === 'both' ? 2 : 1;
+        trimRows.push({
+          cat: 'Ốp hồi tủ',
+          wall: wallName,
+          mod: modName,
+          spec: `${spType === 'glass' ? 'Hồi kính cường lực' : 'Ốp hồi gỗ/bo'} (${spSide === 'both' ? 'Trái + Phải' : (spSide === 'left' ? 'Bên Trái' : 'Bên Phải')})`,
+          len: D,
+          ht: spH,
+          th: spTh,
+          qty: spCnt,
+          unit: 'Tấm',
+          note: cab.category === 'fridge_cab' ? 'Ốp vách xuống sàn' : ''
+        });
+      }
+      if (fSide !== 'none' && (cab.fillerW || 35) > 0) {
+        const fW = Math.round(cab.fillerW || 35);
+        const fH = Math.round(Math.min(H, cab.fillerH || doorH));
+        trimRows.push({
+          cat: 'Phào bù / Nẹp thoát cánh',
+          wall: wallName,
+          mod: modName,
+          spec: `Phào bù (${fSide === 'both' ? 'Trái + Phải' : (fSide === 'left' ? 'Bên Trái' : 'Bên Phải')})`,
+          len: fW,
+          ht: fH,
+          th: 18,
+          qty: fSide === 'both' ? 2 : 1,
+          unit: 'Thanh',
+          note: 'Thoát cánh góc tường'
+        });
+      }
+      if ((cab.category === 'corner_l' || cab.category === 'corner_l_upper') && (cab.cornerFillerW || 50) > 0) {
+        trimRows.push({
+          cat: 'Phào góc chữ L',
+          wall: wallName,
+          mod: modName,
+          spec: `Phào góc ${cab.cornerSide === 'right' ? 'Phải' : 'Trái'}`,
+          len: Math.round(cab.cornerFillerW || 50),
+          ht: Math.round(doorH - topTrimH),
+          th: 18,
+          qty: 1,
+          unit: 'Thanh',
+          note: 'Che giao điểm góc L'
+        });
+      }
+    });
+
+    // 3) Gộp Phào chân, Phào nóc & Mặt đá theo từng tường bằng đúng computePlinthMerges
+    wallBuckets.forEach((wallCabs, wLabel) => {
+      const cloned = wallCabs.map(c => ({ ...c }));
+      if (typeof computePlinthMerges === 'function') computePlinthMerges(cloned);
+
+      // Phào chân runs
+      const plinthBases = cloned.filter(c => (c.legStyle || 'plinth') !== 'legs' && (c.legH === undefined ? 100 : c.legH) > 0).sort((a, b) => a.x - b.x);
+      let curLen = 0, curNames = [], curLeg = 100;
+      plinthBases.forEach((c, idx) => {
+        if (!c._mergePlinthLeft && curLen > 0) {
+          trimRows.push({
+            cat: 'Phào chân', wall: wLabel, mod: curNames.join(' + '),
+            spec: c.faceStyle === 'glass' ? 'Phào chân (Khổ max 3000mm)' : 'Phào chân (Khổ max 2400mm)',
+            len: Math.round(curLen), ht: Math.round(curLeg), th: 18, qty: 1, unit: 'Thanh',
+            note: 'Tách đoạn / Nối phào tại giao điểm module'
+          });
+          curLen = 0; curNames = [];
+        }
+        curLen += c.w;
+        curLeg = c.legH === undefined ? 100 : c.legH;
+        curNames.push(c.name || _catLabel(c.category));
+        if (!c._mergePlinthRight || idx === plinthBases.length - 1) {
+          trimRows.push({
+            cat: 'Phào chân', wall: wLabel, mod: curNames.join(' + '),
+            spec: c.faceStyle === 'glass' ? 'Phào chân (Khổ max 3000mm)' : 'Phào chân (Khổ max 2400mm)',
+            len: Math.round(curLen), ht: Math.round(curLeg), th: 18, qty: 1, unit: 'Thanh',
+            note: c._plinthJointRight ? 'Có điểm nối phào ở đầu phải (vượt khổ)' : 'Liền thanh'
+          });
+          curLen = 0; curNames = [];
+        }
+      });
+
+      // Phào nóc runs
+      const trims = cloned.filter(c => {
+        const isUp = c.category === 'upper' || c.category === 'top' || c.category === 'corner_l_upper' || c.category === 'fridge_cab' || c.category === 'appliance_tower';
+        return isUp && c.hasTopTrim && (c.topTrimH || 60) > 0;
+      }).sort((a, b) => a.x - b.x);
+      let tLen = 0, tNames = [], tH = 60;
+      trims.forEach((c, idx) => {
+        if (!c._mergeTopTrimLeft && tLen > 0) {
+          trimRows.push({
+            cat: 'Phào nóc', wall: wLabel, mod: tNames.join(' + '),
+            spec: 'Phào nóc kịch trần',
+            len: Math.round(tLen), ht: Math.round(tH), th: 18, qty: 1, unit: 'Thanh',
+            note: 'Tách đoạn / Nối phào tại giao điểm module'
+          });
+          tLen = 0; tNames = [];
+        }
+        tLen += c.w;
+        tH = c.topTrimH || 60;
+        tNames.push(c.name || _catLabel(c.category));
+        if (!c._mergeTopTrimRight || idx === trims.length - 1) {
+          trimRows.push({
+            cat: 'Phào nóc', wall: wLabel, mod: tNames.join(' + '),
+            spec: 'Phào nóc kịch trần',
+            len: Math.round(tLen), ht: Math.round(tH), th: 18, qty: 1, unit: 'Thanh',
+            note: c._topTrimJointRight ? 'Có điểm nối phào ở đầu phải (vượt khổ)' : 'Liền thanh'
+          });
+          tLen = 0; tNames = [];
+        }
+      });
+
+      // Ốp xà gỗ runs (Tay nắm âm vát cánh gỗ, nối liền tối đa 2400mm; không tính cho cánh kính)
+      const wRails = cloned.filter(c => (c.category === 'base' || c.category === 'corner_l') && c.handleType === 'bevel_wood' && c.faceStyle !== 'glass' && c.doorType !== 'no-door').sort((a, b) => a.x - b.x);
+      let wrLen = 0, wrNames = [], wrH = 74;
+      wRails.forEach((c, idx) => {
+        if (!c._mergeWoodRailLeft && wrLen > 0) {
+          trimRows.push({
+            cat: 'Ốp xà gỗ (Tay âm vát)', wall: wLabel, mod: wrNames.join(' + '),
+            spec: 'Xà gỗ trên (Hở lợi đá 25mm, max 2400mm)',
+            len: Math.round(wrLen), ht: Math.round(wrH), th: 18, qty: 1, unit: 'Thanh',
+            note: 'Tách đoạn / Nối xà tại giao điểm module'
+          });
+          wrLen = 0; wrNames = [];
+        }
+        wrLen += c.w;
+        wrH = c.woodRailH || 74;
+        wrNames.push(c.name || _catLabel(c.category));
+        if (!c._mergeWoodRailRight || idx === wRails.length - 1) {
+          trimRows.push({
+            cat: 'Ốp xà gỗ (Tay âm vát)', wall: wLabel, mod: wrNames.join(' + '),
+            spec: 'Xà gỗ trên (Hở lợi đá 25mm, max 2400mm)',
+            len: Math.round(wrLen), ht: Math.round(wrH), th: 18, qty: 1, unit: 'Thanh',
+            note: c._woodRailJointRight ? 'Có điểm nối xà ở đầu phải (vượt 2400mm)' : 'Liền thanh'
+          });
+          wrLen = 0; wrNames = [];
+        }
+        // Thanh xà che giữa các tầng ngăn kéo (nếu có 2 hoặc 3 ngăn kéo)
+        const dType = c.doorType || '';
+        let midRailCnt = (dType === 'drawer-2') ? 1 : (dType === 'drawer-3' ? 2 : 0);
+        if (c.isSharedCarcass && Array.isArray(c.bays)) {
+          midRailCnt = 0;
+          c.bays.forEach(b => {
+            const cCnt = b.doorType === 'drawer-2' ? 1 : (b.doorType === 'drawer-3' ? 2 : 0);
+            if (cCnt > 0) {
+              trimRows.push({
+                cat: 'Thanh xà che ngăn kéo', wall: wLabel, mod: c.name || _catLabel(c.category),
+                spec: 'Xà gỗ giữa ngăn kéo (Hở móc 25mm)',
+                len: Math.round(b.clearW || 400), ht: Math.round(c.drawerRailH || 60), th: 18, qty: cCnt, unit: 'Thanh',
+                note: 'Che thùng giữa các mặt ngăn kéo'
+              });
+            }
+          });
+        } else if (midRailCnt > 0) {
+          trimRows.push({
+            cat: 'Thanh xà che ngăn kéo', wall: wLabel, mod: c.name || _catLabel(c.category),
+            spec: 'Xà gỗ giữa ngăn kéo (Hở móc 25mm)',
+            len: Math.round(c.w), ht: Math.round(c.drawerRailH || 60), th: 18, qty: midRailCnt, unit: 'Thanh',
+            note: 'Che thùng giữa các mặt ngăn kéo'
+          });
+        }
+      });
+
+      // Mặt đá runs
+      const stones = cloned.filter(c => (c.category === 'base' || c.category === 'corner_l') && (c.stoneThick !== undefined ? c.stoneThick : 20) > 0).sort((a, b) => a.x - b.x);
+      let sLen = 0, sNames = [], sD = 600, sTh = 20;
+      stones.forEach((c, idx) => {
+        if (!c._mergeStoneLeft && sLen > 0) {
+          trimRows.push({
+            cat: 'Mặt đá bàn bếp', wall: wLabel, mod: sNames.join(' + '),
+            spec: 'Đá bàn bếp (Kèm lợi đá)',
+            len: Math.round(sLen), ht: Math.round(sD), th: Math.round(sTh), qty: 1, unit: 'Tấm',
+            note: 'Nối đá tại giao điểm module'
+          });
+          sLen = 0; sNames = [];
+        }
+        sLen += c.w;
+        sD = (c.d || 600) + Math.max(0, c.stoneLip !== undefined ? c.stoneLip : 20);
+        sTh = c.stoneThick !== undefined ? c.stoneThick : 20;
+        sNames.push(c.name || _catLabel(c.category));
+        if (!c._mergeStoneRight || idx === stones.length - 1) {
+          trimRows.push({
+            cat: 'Mặt đá bàn bếp', wall: wLabel, mod: sNames.join(' + '),
+            spec: 'Đá bàn bếp (Kèm lợi đá)',
+            len: Math.round(sLen), ht: Math.round(sD), th: Math.round(sTh), qty: 1, unit: 'Tấm',
+            note: 'Ghép liền khổ'
+          });
+          sLen = 0; sNames = [];
+        }
+      });
+    });
+
+    const todayStr = new Date().toLocaleDateString('vi-VN');
+    const projName = (document.getElementById('pdfProject') && document.getElementById('pdfProject').value) || 'Công trình Tủ bếp CAD 2D NB';
+    const investorName = (document.getElementById('pdfInvestor') && document.getElementById('pdfInvestor').value) || 'Khách hàng';
+    const companyName = (document.getElementById('pdfCompany') && document.getElementById('pdfCompany').value) || 'CAD 2D NB';
+
+    // Build Sheet 1: BÓC CÁNH TỦ
+    const s1HeaderIdx = 6;
+    const s1StartRow = s1HeaderIdx + 2; // 1-based Excel row for data start
+    const s1EndRow = s1StartRow + Math.max(0, doorRows.length - 1);
+    const s1Rows = [
+      [{ v: `BẢNG BÓC TÁCH CÁNH TỦ — ${projName.toUpperCase()}`, s: 1 }],
+      [{ v: 'Chủ đầu tư:', s: 2 }, investorName, { v: 'Đơn vị TK:', s: 2 }, companyName, { v: 'Ngày xuất:', s: 2 }, todayStr],
+      [{ v: 'Chất liệu cánh:', s: 2 }, doorMat, { v: 'Mã màu cánh:', s: 2 }, doorColor, { v: 'Thùng tủ:', s: 2 }, carcassMat],
+      [{ v: 'Khe hở cánh:', s: 2 }, `${gap} mm`, { v: 'Ghi chú:', s: 2 }, extraNote || 'Không có'],
+      [],
+      [],
+      [
+        { v: 'STT', s: 3 }, { v: 'Vị trí / Tường', s: 3 }, { v: 'Tên Module', s: 3 }, { v: 'Phân loại', s: 3 },
+        { v: 'Loại cánh / Mặt', s: 3 }, { v: 'Hướng mở cửa', s: 3 }, { v: 'Chiều tay nắm', s: 3 },
+        { v: 'Chất liệu cánh', s: 3 }, { v: 'Mã màu', s: 3 }, { v: 'Rộng cánh (mm)', s: 3 },
+        { v: 'Cao cánh (mm)', s: 3 }, { v: 'Rộng kính (mm)', s: 3 }, { v: 'Cao kính (mm)', s: 3 }, { v: 'SL (cánh)', s: 3 },
+        { v: 'Diện tích (m²)', s: 3 }, { v: 'Ghi chú', s: 3 }
+      ],
+      ...doorRows
+    ];
+    if (doorRows.length > 0) {
+      s1Rows.push([
+        { v: 'TỔNG CỘNG', s: 4 }, { v: '', s: 4 }, { v: '', s: 4 }, { v: '', s: 4 },
+        { v: '', s: 4 }, { v: '', s: 4 }, { v: '', s: 4 }, { v: '', s: 4 },
+        { v: '', s: 4 }, { v: '', s: 4 }, { v: '', s: 4 }, { v: '', s: 4 }, { v: '', s: 4 },
+        { f: `SUM(N${s1StartRow}:N${s1EndRow})`, s: 7 },
+        { f: `SUM(O${s1StartRow}:O${s1EndRow})`, s: 8 },
+        { v: '', s: 4 }
+      ]);
+    } else {
+      s1Rows.push([{ v: 'Chưa có module tủ nào trên bản vẽ.', s: 0 }]);
+    }
+
+    // Build Sheet 2: ỐP HỒI - PHÀO - ĐÁ
+    const s2Rows = [
+      [{ v: `BẢNG ỐP HỒI — PHÀO CHÂN — PHÀO NÓC — MẶT ĐÁ`, s: 1 }],
+      [{ v: 'Công trình:', s: 2 }, projName, { v: 'Chất liệu cánh:', s: 2 }, doorMat, { v: 'Mã màu:', s: 2 }, doorColor],
+      [],
+      [
+        { v: 'STT', s: 3 }, { v: 'Hạng mục', s: 3 }, { v: 'Vị trí / Tường', s: 3 }, { v: 'Module liên quan', s: 3 },
+        { v: 'Quy cách / Loại', s: 3 }, { v: 'Dài / Rộng (mm)', s: 3 }, { v: 'Cao / Sâu (mm)', s: 3 },
+        { v: 'Dày (mm)', s: 3 }, { v: 'SL', s: 3 }, { v: 'ĐVT', s: 3 }, { v: 'Ghi chú (Ghép / Nối phào)', s: 3 }
+      ],
+      ...trimRows.map((t, i) => [
+        i + 1, t.cat, t.wall, t.mod, t.spec,
+        { v: t.len, s: 5 }, { v: t.ht, s: 5 }, { v: t.th, s: 5 }, { v: t.qty, s: 5 },
+        t.unit, t.note || ''
+      ])
+    ];
+    if (trimRows.length === 0) {
+      s2Rows.push([{ v: 'Không có hạng mục ốp hồi, phào hoặc mặt đá nào.', s: 0 }]);
+    }
+
+    // Build Sheet 3: TỔNG HỢP BẢN VẼ
+    const wallsList = state.entities.filter(e => e.type === 'wall' || e.elevWallId);
+    const s3Rows = [
+      [{ v: `TỔNG HỢP TOÀN BỘ THÔNG TIN BẢN VẼ — ${projName.toUpperCase()}`, s: 1 }],
+      [{ v: 'Chủ đầu tư:', s: 2 }, investorName, { v: 'Chất liệu cánh:', s: 2 }, doorMat, { v: 'Mã màu:', s: 2 }, doorColor],
+      [{ v: 'Thùng tủ:', s: 2 }, carcassMat, { v: 'Ngày xuất:', s: 2 }, todayStr],
+      [],
+      [
+        { v: 'STT', s: 3 }, { v: 'Tường', s: 3 }, { v: 'Tên Module', s: 3 }, { v: 'Phân loại', s: 3 },
+        { v: 'Rộng W (mm)', s: 3 }, { v: 'Sâu D (mm)', s: 3 }, { v: 'Cao H (mm)', s: 3 }, { v: 'Cao độ đáy (mm)', s: 3 },
+        { v: 'Chân / Phào chân', s: 3 }, { v: 'Mặt đá', s: 3 }, { v: 'Công năng / Thiết bị', s: 3 },
+        { v: 'Kiểu cánh & Hướng mở', s: 3 }, { v: 'Đợt / Phụ kiện', s: 3 }, { v: 'Ốp hồi', s: 3 },
+        { v: 'Phào bù', s: 3 }, { v: 'Phào nóc', s: 3 }, { v: 'Ghi chú', s: 3 }
+      ],
+      ...moduleRows
+    ];
+    if (wallsList.length > 0) {
+      s3Rows.push([], [{ v: 'THÔNG SỐ TƯỜNG HIỆN TRẠNG', s: 1 }]);
+      s3Rows.push([{ v: 'Tên tường', s: 3 }, { v: 'Chiều dài (mm)', s: 3 }, { v: 'Chiều cao (mm)', s: 3 }]);
+      wallsList.forEach((w, idx) => {
+        const len = w.elevWallId ? Math.round(w.w || 0) : Math.round(Math.hypot((w.x2 || 0) - (w.x1 || 0), (w.y2 || 0) - (w.y1 || 0)));
+        if (len > 0) s3Rows.push([w.label || w.wallName || `Tường ${idx + 1}`, { v: len, s: 5 }, { v: Math.round(w.h || 2700), s: 5 }]);
+      });
+    }
+
+    const sheets = [
+      { name: 'Bóc cánh tủ', rows: s1Rows, headerRowIdx: s1HeaderIdx, merges: ['A1:P1'] },
+      { name: 'Ốp hồi - Phào - Đá', rows: s2Rows, headerRowIdx: 3, merges: ['A1:K1'] },
+      { name: 'Tổng hợp bản vẽ', rows: s3Rows, headerRowIdx: 4, merges: ['A1:Q1'] }
+    ];
+    sheets._meta = {
+      projName, investorName, companyName, todayStr,
+      designer: (document.getElementById('pdfDesigner') && document.getElementById('pdfDesigner').value) || 'KTS. CAD 2D NB',
+      doorMat, doorColor, carcassMat, gap, extraNote,
+      doorRows, trimRows, moduleRows, wallsList
+    };
+    return sheets;
+  }
+
+  function appendBomPagesToPdf(doc, paper = 'a4', bomOpts = {}, hasExistingPages = false) {
+    const sheets = collectCabinetBomData(bomOpts);
+    const m = sheets._meta;
+    const pageW = paper === 'a3' ? 420 : 297;
+    const pageH = paper === 'a3' ? 297 : 210;
+    const isMobileWeb = !!(window.Capacitor || /Android|iPhone|iPad/i.test(navigator.userAgent));
+    const W = isMobileWeb ? 1860 : 2200;
+    const H = isMobileWeb ? 1315 : 1556;
+    const S = W / 2480;
+    const pages = [];
+
+    const makePageCanvas = () => {
+      const cv = document.createElement('canvas');
+      cv.width = W; cv.height = H;
+      const c = cv.getContext('2d');
+      c.fillStyle = '#ffffff';
+      c.fillRect(0, 0, W, H);
+      return { cv, c };
+    };
+
+    const drawPageChrome = (c, pageIdx, totalPagesPlaceholder) => {
+      const pad = 70 * S;
+      // Top Navy Banner
+      c.fillStyle = '#0f172a';
+      c.fillRect(0, 0, W, 118 * S);
+      c.fillStyle = '#38bdf8';
+      c.fillRect(0, 114 * S, W, 5 * S);
+
+      c.fillStyle = '#ffffff';
+      c.font = `700 ${Math.round(34 * S)}px Inter, Arial, sans-serif`;
+      c.textAlign = 'left'; c.textBaseline = 'middle';
+      c.fillText('BẢNG BÓC TÁCH CÁNH TỦ & VẬT TƯ KỸ THUẬT', pad, 46 * S);
+
+      c.fillStyle = '#94a3b8';
+      c.font = `500 ${Math.round(21 * S)}px Inter, Arial, sans-serif`;
+      c.fillText(`${m.companyName}  •  Công trình: ${m.projName}`, pad, 86 * S);
+
+      c.textAlign = 'right';
+      c.fillStyle = '#e2e8f0';
+      c.font = `600 ${Math.round(22 * S)}px Inter, Arial, sans-serif`;
+      c.fillText(`Ngày xuất: ${m.todayStr}`, W - pad, 46 * S);
+      c.fillStyle = '#38bdf8';
+      c.font = `700 ${Math.round(21 * S)}px Inter, Arial, sans-serif`;
+      c.fillText(totalPagesPlaceholder, W - pad, 86 * S);
+
+      // Footer
+      c.strokeStyle = '#cbd5e1';
+      c.lineWidth = 1.5 * S;
+      c.beginPath();
+      c.moveTo(pad, H - 74 * S);
+      c.lineTo(W - pad, H - 74 * S);
+      c.stroke();
+
+      c.fillStyle = '#475569';
+      c.font = `500 ${Math.round(18 * S)}px Inter, Arial, sans-serif`;
+      c.textAlign = 'left';
+      c.fillText(`Phụ trách: ${m.designer}   |   Chủ đầu tư: ${m.investorName}`, pad, H - 42 * S);
+      c.textAlign = 'right';
+      c.fillText('Người lập bảng: ...........................   |   Kiểm duyệt SX: ...........................', W - pad, H - 42 * S);
+    };
+
+    const wrapCellText = (c, str, maxW) => {
+      const s = String(str == null ? '' : str);
+      if (!s) return [''];
+      const words = s.split(/\s+/);
+      const lines = [];
+      let cur = '';
+      for (const w of words) {
+        const test = cur ? (cur + ' ' + w) : w;
+        if (c.measureText(test).width <= maxW) {
+          cur = test;
+        } else {
+          if (cur) lines.push(cur);
+          cur = w;
+        }
+      }
+      if (cur) lines.push(cur);
+      return lines.length ? lines : [''];
+    };
+
+    const drawTableSection = (ctxRef, startY, title, cols, rows, totalRow) => {
+      const pad = 70 * S;
+      const tableW = W - pad * 2;
+      const maxY = H - 105 * S;
+      let y = startY;
+
+      const drawSecHeader = (c, yy, cont) => {
+        c.fillStyle = '#0f172a';
+        c.fillRect(pad, yy, 8 * S, 32 * S);
+        c.fillStyle = '#0f172a';
+        c.font = `700 ${Math.round(24 * S)}px Inter, Arial, sans-serif`;
+        c.textAlign = 'left'; c.textBaseline = 'middle';
+        c.fillText(cont ? `${title} (tiếp theo)` : title, pad + 18 * S, yy + 17 * S);
+        return yy + 44 * S;
+      };
+
+      const drawTblHead = (c, yy) => {
+        const hh = 48 * S;
+        c.fillStyle = '#1e293b';
+        c.fillRect(pad, yy, tableW, hh);
+        let cx = pad;
+        c.fillStyle = '#ffffff';
+        c.font = `700 ${Math.round(18 * S)}px Inter, Arial, sans-serif`;
+        cols.forEach(col => {
+          const cw = col.w * tableW;
+          c.strokeStyle = '#334155';
+          c.lineWidth = 1 * S;
+          c.strokeRect(cx, yy, cw, hh);
+          c.textAlign = 'center';
+          c.fillText(col.label, cx + cw / 2, yy + hh / 2, cw - 10 * S);
+          cx += cw;
+        });
+        return yy + hh;
+      };
+
+      if (y + 130 * S > maxY) {
+        pages.push(ctxRef.cv);
+        ctxRef = makePageCanvas();
+        y = 148 * S;
+      }
+      y = drawSecHeader(ctxRef.c, y, false);
+      y = drawTblHead(ctxRef.c, y);
+
+      const allRows = totalRow ? [...rows, { _isTotal: true, cells: totalRow }] : rows;
+      for (let rIdx = 0; rIdx < allRows.length; rIdx++) {
+        const raw = allRows[rIdx];
+        const isTotal = !!(raw && raw._isTotal);
+        const cells = isTotal ? raw.cells : raw;
+
+        ctxRef.c.font = `${isTotal ? '700' : '500'} ${Math.round(18 * S)}px Inter, Arial, sans-serif`;
+        let maxLines = 1;
+        const wrapped = cells.map((val, cIdx) => {
+          const cw = cols[cIdx].w * tableW - 16 * S;
+          const ls = wrapCellText(ctxRef.c, val, cw);
+          if (ls.length > maxLines) maxLines = ls.length;
+          return ls;
+        });
+        const rowH = Math.max(38 * S, maxLines * 24 * S + 14 * S);
+
+        if (y + rowH > maxY) {
+          pages.push(ctxRef.cv);
+          ctxRef = makePageCanvas();
+          y = 148 * S;
+          y = drawSecHeader(ctxRef.c, y, true);
+          y = drawTblHead(ctxRef.c, y);
+        }
+
+        ctxRef.c.fillStyle = isTotal ? '#e2e8f0' : (rIdx % 2 === 1 ? '#f8fafc' : '#ffffff');
+        ctxRef.c.fillRect(pad, y, tableW, rowH);
+
+        let cx = pad;
+        cols.forEach((col, cIdx) => {
+          const cw = col.w * tableW;
+          ctxRef.c.strokeStyle = '#cbd5e1';
+          ctxRef.c.lineWidth = 1 * S;
+          ctxRef.c.strokeRect(cx, y, cw, rowH);
+
+          const align = col.align || 'left';
+          ctxRef.c.fillStyle = isTotal ? '#0f172a' : (col.bold ? '#0f172a' : '#1e293b');
+          ctxRef.c.font = `${(isTotal || col.bold) ? '700' : '500'} ${Math.round(18 * S)}px Inter, Arial, sans-serif`;
+          ctxRef.c.textAlign = align;
+          ctxRef.c.textBaseline = 'middle';
+
+          const ls = wrapped[cIdx];
+          const lineH = 23 * S;
+          const textStartY = y + rowH / 2 - ((ls.length - 1) * lineH) / 2;
+          const tx = align === 'center' ? (cx + cw / 2) : (align === 'right' ? (cx + cw - 10 * S) : (cx + 10 * S));
+          ls.forEach((line, li) => {
+            ctxRef.c.fillText(line, tx, textStartY + li * lineH, cw - 14 * S);
+          });
+          cx += cw;
+        });
+        y += rowH;
+      }
+      return { ctxRef, y: y + 28 * S };
+    };
+
+    // Page 1 Top: Spec Card + KPI Strip
+    let cur = makePageCanvas();
+    const pad = 70 * S;
+    const contentW = W - pad * 2;
+    let y = 144 * S;
+
+    // Spec Info Box
+    const specBoxH = 128 * S;
+    cur.c.fillStyle = '#f8fafc';
+    cur.c.fillRect(pad, y, contentW, specBoxH);
+    cur.c.strokeStyle = '#cbd5e1';
+    cur.c.lineWidth = 1.5 * S;
+    cur.c.strokeRect(pad, y, contentW, specBoxH);
+
+    const specItems = [
+      ['CHẤT LIỆU CÁNH', m.doorMat, '#0369a1'],
+      ['MÃ MÀU CÁNH', m.doorColor, '#0369a1'],
+      ['THÙNG TỦ', m.carcassMat, '#0f172a'],
+      ['KHE HỞ KỸ THUẬT', `${m.gap} mm   |   Ghi chú: ${m.extraNote || 'Không có'}`, '#0f172a']
+    ];
+    specItems.forEach((it, idx) => {
+      const col = idx % 2;
+      const row = Math.floor(idx / 2);
+      const bx = pad + col * (contentW / 2) + 20 * S;
+      const by = y + 22 * S + row * 56 * S;
+      cur.c.textAlign = 'left'; cur.c.textBaseline = 'top';
+      cur.c.fillStyle = '#64748b';
+      cur.c.font = `700 ${Math.round(16 * S)}px Inter, Arial, sans-serif`;
+      cur.c.fillText(it[0], bx, by);
+      cur.c.fillStyle = it[2];
+      cur.c.font = `700 ${Math.round(21 * S)}px Inter, Arial, sans-serif`;
+      cur.c.fillText(it[1], bx, by + 22 * S, contentW / 2 - 40 * S);
+    });
+    y += specBoxH + 22 * S;
+
+    // KPI Strip
+    const totalLeaves = m.doorRows.reduce((s, r) => s + (r[13]?.v || 0), 0);
+    const totalArea = m.doorRows.reduce((s, r) => s + (r[14]?.v || 0), 0);
+    const kpis = [
+      { label: 'TỔNG SỐ CÁNH / MẶT', val: `${totalLeaves} cánh`, bg: '#eff6ff', bd: '#93c5fd', fg: '#1d4ed8' },
+      { label: 'TỔNG DIỆN TÍCH CÁNH', val: `${totalArea.toFixed(2)} m²`, bg: '#ecfdf5', bd: '#6ee7b7', fg: '#047857' },
+      { label: 'TỔNG SỐ MODULE', val: `${m.moduleRows.length} module`, bg: '#f8fafc', bd: '#cbd5e1', fg: '#0f172a' },
+      { label: 'ỐP HỒI / PHÀO / ĐÁ', val: `${m.trimRows.length} hạng mục`, bg: '#fffbeb', bd: '#fcd34d', fg: '#b45309' }
+    ];
+    const kpiW = (contentW - 45 * S) / 4;
+    const kpiH = 74 * S;
+    kpis.forEach((k, i) => {
+      const kx = pad + i * (kpiW + 15 * S);
+      cur.c.fillStyle = k.bg;
+      cur.c.fillRect(kx, y, kpiW, kpiH);
+      cur.c.strokeStyle = k.bd;
+      cur.c.lineWidth = 1.5 * S;
+      cur.c.strokeRect(kx, y, kpiW, kpiH);
+      cur.c.textAlign = 'left'; cur.c.textBaseline = 'top';
+      cur.c.fillStyle = '#475569';
+      cur.c.font = `700 ${Math.round(15 * S)}px Inter, Arial, sans-serif`;
+      cur.c.fillText(k.label, kx + 16 * S, y + 12 * S);
+      cur.c.fillStyle = k.fg;
+      cur.c.font = `700 ${Math.round(25 * S)}px Inter, Arial, sans-serif`;
+      cur.c.fillText(k.val, kx + 16 * S, y + 36 * S);
+    });
+    y += kpiH + 26 * S;
+
+    // Section 1: BÓC CÁNH TỦ
+    const doorCols = [
+      { label: 'STT', w: 0.032, align: 'center' },
+      { label: 'Tường', w: 0.06, align: 'center' },
+      { label: 'Tên Module', w: 0.115 },
+      { label: 'Loại cánh', w: 0.10 },
+      { label: 'Hướng mở', w: 0.09, bold: true },
+      { label: 'Chiều tay nắm', w: 0.095, bold: true },
+      { label: 'Chất liệu', w: 0.10 },
+      { label: 'Mã màu', w: 0.06, align: 'center' },
+      { label: 'Rộng (mm)', w: 0.052, align: 'right', bold: true },
+      { label: 'Cao (mm)', w: 0.052, align: 'right', bold: true },
+      { label: 'Rộng kính', w: 0.055, align: 'right', bold: true },
+      { label: 'Cao kính', w: 0.055, align: 'right', bold: true },
+      { label: 'SL', w: 0.034, align: 'center', bold: true },
+      { label: 'D.Tích', w: 0.05, align: 'right' },
+      { label: 'Ghi chú', w: 0.05 }
+    ];
+    const pdfDoorRows = m.doorRows.map(r => [
+      r[0], r[1], r[2], r[4], r[5], r[6], r[7], r[8],
+      r[9]?.v ?? 0, r[10]?.v ?? 0,
+      (r[11] && typeof r[11] === 'object') ? r[11].v : (r[11] ?? '-'),
+      (r[12] && typeof r[12] === 'object') ? r[12].v : (r[12] ?? '-'),
+      r[13]?.v ?? 0, Number(r[14]?.v ?? 0).toFixed(2), r[15] || ''
+    ]);
+    let res = drawTableSection(
+      cur, y,
+      '1. BẢNG BÓC TÁCH CÁNH TỦ CHI TIẾT',
+      doorCols,
+      pdfDoorRows.length ? pdfDoorRows : [['-', '-', 'Chưa có module tủ nào', '', '', '', '', '', 0, 0, '-', '-', 0, '0.00', '']],
+      pdfDoorRows.length ? ['TỔNG', '', '', '', '', '', '', '', '', '', '', '', totalLeaves, totalArea.toFixed(2), ''] : null
+    );
+    cur = res.ctxRef; y = res.y;
+
+    // Section 2: ỐP HỒI - PHÀO - ĐÁ
+    const trimCols = [
+      { label: 'STT', w: 0.04, align: 'center' },
+      { label: 'Hạng mục', w: 0.13, bold: true },
+      { label: 'Tường', w: 0.08, align: 'center' },
+      { label: 'Module liên quan', w: 0.18 },
+      { label: 'Quy cách / Loại', w: 0.17 },
+      { label: 'Dài/Rộng', w: 0.075, align: 'right', bold: true },
+      { label: 'Cao/Sâu', w: 0.075, align: 'right', bold: true },
+      { label: 'Dày', w: 0.05, align: 'right' },
+      { label: 'SL', w: 0.045, align: 'center', bold: true },
+      { label: 'ĐVT', w: 0.045, align: 'center' },
+      { label: 'Ghi chú (Ghép / Nối phào)', w: 0.11 }
+    ];
+    const pdfTrimRows = m.trimRows.map((t, i) => [
+      i + 1, t.cat, t.wall, t.mod, t.spec, t.len, t.ht, t.th, t.qty, t.unit, t.note || ''
+    ]);
+    res = drawTableSection(
+      cur, y,
+      '2. BẢNG ỐP HỒI — PHÀO CHÂN — PHÀO NÓC — MẶT ĐÁ',
+      trimCols,
+      pdfTrimRows.length ? pdfTrimRows : [['-', 'Không có hạng mục ốp hồi / phào / đá', '', '', '', '', '', '', '', '', '']]
+    );
+    cur = res.ctxRef; y = res.y;
+
+    // Section 3: TỔNG HỢP MODULE & TƯỜNG
+    const modCols = [
+      { label: 'STT', w: 0.04, align: 'center' },
+      { label: 'Tường', w: 0.07, align: 'center' },
+      { label: 'Tên Module', w: 0.14, bold: true },
+      { label: 'KT (W×D×H)', w: 0.11, align: 'center', bold: true },
+      { label: 'Cao đáy', w: 0.06, align: 'right' },
+      { label: 'Chân / Đá', w: 0.12 },
+      { label: 'Công năng / Thiết bị', w: 0.14 },
+      { label: 'Kiểu cánh & Hướng mở', w: 0.14 },
+      { label: 'Ốp hồi / Phào / Đợt', w: 0.18 }
+    ];
+    const pdfModRows = m.moduleRows.map(r => [
+      r[0], r[1], r[2], `${r[4].v}×${r[5].v}×${r[6].v}`, r[7].v,
+      `${r[8]} | ${r[9]}`, r[10], r[11], `Hồi: ${r[13]} | Bù: ${r[14]} | Nóc: ${r[15]} | ${r[12]}`
+    ]);
+    res = drawTableSection(
+      cur, y,
+      '3. TỔNG HỢP TOÀN BỘ MODULE & THIẾT BỊ TRONG BẢN VẼ',
+      modCols,
+      pdfModRows.length ? pdfModRows : [['-', '-', 'Chưa có module nào', '', '', '', '', '', '']]
+    );
+    cur = res.ctxRef; y = res.y;
+
+    pages.push(cur.cv);
+
+    // Stamp header/footer chrome and add pages to doc
+    const totalPages = pages.length;
+    pages.forEach((cv, idx) => {
+      const c = cv.getContext('2d');
+      drawPageChrome(c, idx, `Bóc cánh ${idx + 1}/${totalPages}`);
+      if (hasExistingPages || idx > 0) doc.addPage(paper, 'l');
+      const imgData = cv.toDataURL('image/jpeg', isMobileWeb ? 0.85 : 0.88);
+      doc.addImage(imgData, 'JPEG', 0, 0, pageW, pageH, undefined, 'MEDIUM');
+      cv.width = 1; cv.height = 1;
+    });
+    return totalPages;
+  }
+
+  async function exportBomPDF(mode = 'download') {
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+      showToast('Thư viện PDF chưa tải xong (cần mạng lần đầu), vui lòng thử lại');
+      return;
+    }
+    const matSel = document.getElementById('excelDoorMaterial').value;
+    const matCustom = (document.getElementById('excelDoorMaterialCustom').value || '').trim();
+    const doorMaterial = matSel === '__custom__' ? (matCustom || 'Chốt sau') : matSel;
+    const doorColor = (document.getElementById('excelDoorColor').value || '').trim() || 'Chốt sau';
+    const carcassMaterial = (document.getElementById('excelCarcassMaterial').value || '').trim() || 'MDF chống ẩm Melamine — Chốt sau';
+    const doorGap = Number(document.getElementById('excelDoorGap').value || 2);
+    const note = (document.getElementById('excelNote').value || '').trim();
+
+    document.getElementById('excelModal').classList.add('hidden');
+    showToast('Đang tạo bản PDF bóc cánh chuyên nghiệp...');
+    const doc = new window.jspdf.jsPDF({ orientation: 'l', unit: 'mm', format: 'a4', compress: true });
+    appendBomPagesToPdf(doc, 'a4', { doorMaterial, doorColor, carcassMaterial, doorGap, note }, false);
+    const projName = (document.getElementById('pdfProject') && document.getElementById('pdfProject').value) || 'CAD_2D_NB';
+    const safeName = projName.replace(/[^a-zA-Z0-9_\-À-ỹ ]/g, '').trim().replace(/\s+/g, '_') || 'CAD_2D_NB';
+    const filename = `Boc_Canh_${safeName}.pdf`;
+    await exportFileUniversal(doc.output('blob'), filename, 'application/pdf', `Đã xuất PDF bóc cánh: ${filename}`, mode);
+  }
+
+  async function exportCabinetExcel(mode = 'download') {
+    const matSel = document.getElementById('excelDoorMaterial').value;
+    const matCustom = (document.getElementById('excelDoorMaterialCustom').value || '').trim();
+    const doorMaterial = matSel === '__custom__' ? (matCustom || 'Chốt sau') : matSel;
+    const doorColor = (document.getElementById('excelDoorColor').value || '').trim() || 'Chốt sau';
+    const carcassMaterial = (document.getElementById('excelCarcassMaterial').value || '').trim() || 'MDF chống ẩm Melamine — Chốt sau';
+    const doorGap = Number(document.getElementById('excelDoorGap').value || 2);
+    const note = (document.getElementById('excelNote').value || '').trim();
+
+    const sheets = collectCabinetBomData({ doorMaterial, doorColor, carcassMaterial, doorGap, note });
+    const blob = buildXlsxBlob(sheets);
+    const safeName = ((document.getElementById('pdfProject') && document.getElementById('pdfProject').value) || 'CAD_2D_NB')
+      .replace(/[^a-zA-Z0-9_\-À-ỹ ]/g, '').trim().replace(/\s+/g, '_') || 'CAD_2D_NB';
+    const filename = `Boc_Canh_${safeName}.xlsx`;
+    document.getElementById('excelModal').classList.add('hidden');
+    await exportFileUniversal(
+      blob,
+      filename,
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      `Đã xuất file Excel bóc cánh: ${filename}`,
+      mode
+    );
+  }
+
+  document.getElementById('btnOpenExcelModal').addEventListener('click', () => {
+    document.getElementById('excelModal').classList.remove('hidden');
+  });
+  document.getElementById('btnCloseExcelModal').addEventListener('click', () => document.getElementById('excelModal').classList.add('hidden'));
+  document.getElementById('btnCancelExcelModal').addEventListener('click', () => document.getElementById('excelModal').classList.add('hidden'));
+  document.getElementById('excelDoorMaterial').addEventListener('change', (e) => {
+    document.getElementById('excelDoorMaterialCustom').classList.toggle('hidden', e.target.value !== '__custom__');
+  });
+  document.getElementById('btnExcelColorLater').addEventListener('click', () => {
+    document.getElementById('excelDoorColor').value = 'Chốt sau';
+  });
+  document.getElementById('btnExportExcelDownload').addEventListener('click', () => exportCabinetExcel('download'));
+  document.getElementById('btnExportBomPdfDownload').addEventListener('click', () => exportBomPDF('download'));
+  document.getElementById('btnExportBomPdfDrive').addEventListener('click', () => exportBomPDF('drive'));
+
+  (() => {
+    const htEl = document.getElementById('libDefaultHandleType');
+    const hlEl = document.getElementById('libDefaultHandleLen');
+    if (htEl) {
+      const savedT = localStorage.getItem('cad2dnb_def_handle_type');
+      if (savedT) htEl.value = savedT;
+      htEl.addEventListener('change', () => localStorage.setItem('cad2dnb_def_handle_type', htEl.value));
+    }
+    if (hlEl) {
+      const savedL = localStorage.getItem('cad2dnb_def_handle_len');
+      if (savedL) hlEl.value = savedL;
+      hlEl.addEventListener('change', () => localStorage.setItem('cad2dnb_def_handle_len', hlEl.value));
+    }
+    document.getElementById('btnApplyHandleAllCabs')?.addEventListener('click', () => {
+      const tVal = htEl ? htEl.value : 'standard';
+      const lVal = hlEl ? hlEl.value : 'auto';
+      saveSnapshot();
+      let cnt = 0;
+      state.entities.forEach(e => {
+        if (e.type === 'cabinet') {
+          e.handleType = tVal;
+          e.handleLen = lVal;
+          if (e.category === 'base' || e.category === 'corner_l') {
+            const lg = e.legH !== undefined ? e.legH : 100;
+            const stT = e.stoneThick !== undefined ? e.stoneThick : 20;
+            const stL = stT > 0 ? Math.max(0, e.stoneLip !== undefined ? e.stoneLip : 20) : 0;
+            if (tVal === 'bevel_wood' && e.faceStyle !== 'glass') {
+              e.doorH = Math.max(80, e.h - lg - stL - 25);
+            } else {
+              e.doorH = Math.max(80, e.h - lg - 30);
+            }
+          }
+          cnt++;
+        }
+      });
+      render();
+      showToast(`Đã áp dụng kiểu tay nắm mới cho ${cnt} module tủ!`);
+    });
+  })();
+
+document.getElementById('btnOpenPdfModal').addEventListener('click', () => document.getElementById('pdfModal').classList.remove('hidden'));
+  document.getElementById('pdfIncludeBom')?.addEventListener('change', (e) => {
+    document.getElementById('pdfBomFields')?.classList.toggle('hidden', !e.target.checked);
+  });
   document.getElementById('btnClosePdfModal').addEventListener('click', () => document.getElementById('pdfModal').classList.add('hidden'));
   document.getElementById('btnCancelPdfModal').addEventListener('click', () => document.getElementById('pdfModal').classList.add('hidden'));
   document.getElementById('btnGeneratePdf').addEventListener('click', () => generatePDF('download'));
@@ -6087,6 +8160,10 @@
       doorType: document.getElementById('cabDoorType').value,
       faceStyle: document.getElementById('cabFaceStyle').value,
       glassFrameW: Math.max(15, parseInt(document.getElementById('cabGlassFrameW')?.value, 10) || 45),
+      handleType: document.getElementById('cabHandleType')?.value || 'standard',
+      handleLen: document.getElementById('cabHandleLen')?.value || 'auto',
+      woodRailH: Math.max(25, parseInt(document.getElementById('cabWoodRailH')?.value, 10) || 74),
+      drawerRailH: Math.max(25, parseInt(document.getElementById('cabDrawerRailH')?.value, 10) || 60),
       isSharedCarcass: document.getElementById('cabSharedMode').checked,
       divThick: Math.max(10, parseInt(document.getElementById('cabDivThick').value, 10) || 20),
       bays: document.getElementById('cabSharedMode').checked ? modalSharedBays.map(b => ({ ...b })) : undefined
@@ -6121,6 +8198,8 @@
     const isSh = document.getElementById('cabSharedMode').checked;
     document.getElementById('cabSharedPanel').classList.toggle('hidden', !isSh);
     document.getElementById('cabDivThickWrap').classList.toggle('hidden', !isSh);
+    document.getElementById('cabDoorTypeWrap')?.classList.toggle('hidden', isSh);
+    if (isSh) document.getElementById('cabDrawerHeightsWrap')?.classList.add('hidden');
     document.getElementById('cabW').readOnly = isSh;
     if (!isSh) return;
     const divT = Math.max(10, parseInt(document.getElementById('cabDivThick').value, 10) || 20);
@@ -6136,22 +8215,39 @@
       const row = document.createElement('div');
       row.className = 'grid grid-cols-12 gap-1 items-center bg-slate-900/90 border border-slate-700/70 rounded-lg p-1.5 text-[11px]';
       row.innerHTML = `
-        <input type="number" min="40" value="${b.clearW}" title="Lọt lòng (mm)" class="col-span-3 bg-slate-950 border border-slate-700 rounded px-1.5 py-1 mono text-white" />
+        <span class="col-span-1 text-[10px] font-bold text-emerald-400 text-center">K${idx + 1}</span>
+        <input type="number" min="40" value="${b.clearW}" title="Lọt lòng khoang ${idx + 1} (mm)" class="col-span-3 bg-slate-950 border border-slate-700 rounded px-1.5 py-1 mono text-white" />
         <select class="col-span-4 bg-slate-950 border border-slate-700 rounded px-1 py-1 text-white">
           <option value="1-left" ${b.doorType==='1-left'?'selected':''}>1 cánh Trái</option>
           <option value="1-right" ${b.doorType==='1-right'?'selected':''}>1 cánh Phải</option>
-          <option value="2-door" ${b.doorType==='2-door'?'selected':''}>2 cánh</option>
+          <option value="2-door" ${b.doorType==='2-door'?'selected':''}>2 cánh mở</option>
+          <option value="3-door" ${b.doorType==='3-door'?'selected':''}>3 cánh đều</option>
+          <option value="3-left-pair" ${b.doorType==='3-left-pair'?'selected':''}>3 cánh (Trái + Đôi)</option>
+          <option value="3-right-pair" ${b.doorType==='3-right-pair'?'selected':''}>3 cánh (Phải + Đôi)</option>
+          <option value="drawer-1" ${b.doorType==='drawer-1'?'selected':''}>1 Ngăn kéo</option>
           <option value="drawer-2" ${b.doorType==='drawer-2'?'selected':''}>2 Ngăn kéo</option>
           <option value="drawer-3" ${b.doorType==='drawer-3'?'selected':''}>3 Ngăn kéo</option>
-          <option value="blum-lift" ${b.doorType==='blum-lift'?'selected':''}>Tay nâng</option>
+          <option value="flip-1" ${b.doorType==='flip-1'?'selected':''}>1 cánh lật</option>
+          <option value="piston-flip" ${b.doorType==='piston-flip'?'selected':''}>Cánh lật Piston (2 tầng)</option>
+          <option value="blum-lift" ${b.doorType==='blum-lift'?'selected':''}>Tay nâng Blum</option>
           <option value="rice-bin" ${b.doorType==='rice-bin'?'selected':''}>Thùng gạo mặt gương</option>
           <option value="no-door" ${b.doorType==='no-door'?'selected':''}>Không cánh</option>
         </select>
-        <input type="text" value="${b.label || ''}" placeholder="Nhãn (VD: D.Thớt)" class="col-span-4 bg-slate-950 border border-slate-700 rounded px-1.5 py-1 text-white" />
+        <input type="text" value="${b.label || ''}" placeholder="Nhãn (VD: D.Thớt)" class="col-span-3 bg-slate-950 border border-slate-700 rounded px-1.5 py-1 text-white" />
         <button type="button" class="col-span-1 text-rose-400 hover:text-rose-300 font-bold text-center">×</button>
       `;
-      const [wInp, dSel, lInp, delBtn] = row.children;
-      wInp.addEventListener('input', () => { b.clearW = parseInt(wInp.value, 10) || 400; syncSharedWidthTotal(); });
+      const [, wInp, dSel, lInp, delBtn] = row.children;
+      wInp.addEventListener('input', () => {
+        b.clearW = parseInt(wInp.value, 10) || 400;
+        if (b.clearW >= 500 && (b.doorType === '1-left' || b.doorType === '1-right')) {
+          b.doorType = '2-door';
+          dSel.value = '2-door';
+        } else if (b.clearW < 500 && b.doorType === '2-door') {
+          b.doorType = (idx % 2 === 0) ? '1-left' : '1-right';
+          dSel.value = b.doorType;
+        }
+        syncSharedWidthTotal();
+      });
       dSel.addEventListener('change', () => { b.doorType = dSel.value; renderCabinetPreview(); });
       lInp.addEventListener('input', () => { b.label = lInp.value; renderCabinetPreview(); });
       delBtn.addEventListener('click', () => {
@@ -6165,15 +8261,28 @@
     syncSharedWidthTotal();
   }
   document.getElementById('cabSharedMode').addEventListener('change', () => {
-    if (document.getElementById('cabSharedMode').checked && modalSharedBays.length === 0) {
-      modalSharedBays = [{ clearW: 400, doorType: '1-left', label: '' }];
+    if (document.getElementById('cabSharedMode').checked) {
+      if (modalSharedBays.length === 0 || (modalSharedBays.length === 1 && !editingCabTarget)) {
+        const divT = Math.max(10, parseInt(document.getElementById('cabDivThick').value, 10) || 20);
+        const curW = Math.max(100, parseInt(document.getElementById('cabW').value, 10) || 400);
+        const cw = Math.max(40, curW - divT * 2);
+        const mainDt = document.getElementById('cabDoorType').value || (cw >= 500 ? '2-door' : '1-left');
+        modalSharedBays = [{ clearW: cw, doorType: mainDt, label: '' }];
+      }
     }
     renderModalSharedBays();
   });
   document.getElementById('cabDivThick').addEventListener('input', syncSharedWidthTotal);
   document.getElementById('btnAddSharedBay').addEventListener('click', () => {
-    modalSharedBays.push({ clearW: 400, doorType: '1-left', label: '' });
+    const prevBay = modalSharedBays[modalSharedBays.length - 1];
+    const nextW = prevBay ? prevBay.clearW : 400;
+    const mainDt = document.getElementById('cabDoorType').value;
+    let nextDt = mainDt && mainDt !== 'no-door' ? mainDt : (nextW >= 500 ? '2-door' : ((modalSharedBays.length % 2 === 0) ? '1-left' : '1-right'));
+    if (nextW < 500 && nextDt === '2-door') nextDt = (modalSharedBays.length % 2 === 0) ? '1-left' : '1-right';
+    if (nextW >= 500 && (nextDt === '1-left' || nextDt === '1-right')) nextDt = '2-door';
+    modalSharedBays.push({ clearW: nextW, doorType: nextDt, label: '' });
     renderModalSharedBays();
+    syncSharedWidthTotal();
   });
 
   function openCabinetModalForEdit(ent) {
@@ -6248,6 +8357,11 @@
       if (typeof syncRoleAndQuickWidthUI === 'function') syncRoleAndQuickWidthUI(false);
       document.getElementById('cabFaceStyle').value = ent.faceStyle || 'solid';
       if (document.getElementById('cabGlassFrameW')) document.getElementById('cabGlassFrameW').value = ent.glassFrameW || 45;
+      if (document.getElementById('cabHandleType')) document.getElementById('cabHandleType').value = ent.handleType || 'standard';
+      if (document.getElementById('cabHandleLen')) document.getElementById('cabHandleLen').value = ent.handleLen || 'auto';
+      if (document.getElementById('cabWoodRailH')) document.getElementById('cabWoodRailH').value = ent.woodRailH || 74;
+      if (document.getElementById('cabDrawerRailH')) document.getElementById('cabDrawerRailH').value = ent.drawerRailH || 60;
+      document.getElementById('cabWoodRailWrap')?.classList.toggle('hidden', (ent.handleType || 'standard') !== 'bevel_wood' || (ent.faceStyle || 'solid') === 'glass');
       document.getElementById('cabGlassFrameWrap')?.classList.toggle('hidden', (ent.faceStyle || 'solid') !== 'glass');
       document.getElementById('cabSharedMode').checked = !!ent.isSharedCarcass;
       document.getElementById('cabDivThick').value = ent.divThick || 20;
@@ -6322,7 +8436,11 @@
       document.getElementById('cabD').value = 600;
       document.getElementById('cabH').value = 840;
       document.getElementById('cabLegH').value = 100;
-      document.getElementById('cabDoorH').value = 710;
+      const _defHt0 = document.getElementById('libDefaultHandleType')?.value || 'standard';
+      document.getElementById('cabDoorH').value = (_defHt0 === 'bevel_wood') ? 695 : 710;
+      document.getElementById('cabWoodRailWrap')?.classList.toggle('hidden', _defHt0 !== 'bevel_wood');
+      if (document.getElementById('cabHandleType')) document.getElementById('cabHandleType').value = document.getElementById('libDefaultHandleType')?.value || 'standard';
+      if (document.getElementById('cabHandleLen')) document.getElementById('cabHandleLen').value = document.getElementById('libDefaultHandleLen')?.value || 'auto';
     } else if (c === 'base') {
       document.getElementById('cabD').value = 600;
       document.getElementById('cabH').value = 840;
@@ -6386,7 +8504,18 @@
     document.getElementById('cabDrw2Wrap').classList.toggle('hidden', !hasTiers);
     document.getElementById('cabDrw3Wrap').classList.toggle('hidden', !is3);
   }
-  document.getElementById('cabDoorType').addEventListener('change', updateTierInputsVisibility);
+  document.getElementById('cabDoorType').addEventListener('change', () => {
+    updateTierInputsVisibility();
+    if (document.getElementById('cabSharedMode')?.checked && Array.isArray(modalSharedBays)) {
+      const selDt = document.getElementById('cabDoorType').value;
+      modalSharedBays.forEach((b, i) => {
+        if (selDt === 'no-door') b.doorType = 'no-door';
+        else if (selDt === '2-door' && b.clearW < 500) b.doorType = (i % 2 === 0) ? '1-left' : '1-right';
+        else b.doorType = selDt;
+      });
+      renderModalSharedBays();
+    }
+  });
   document.getElementById('cabTierMode').addEventListener('change', () => { updateTierInputsVisibility(); renderCabinetPreview(); });
   function updateShelfInputsVisibility() {
     const cnt = Math.max(0, Math.min(5, parseInt(document.getElementById('cabShelves').value, 10) || 0));
@@ -6397,6 +8526,24 @@
       document.getElementById('cabSh' + i).classList.toggle('hidden', i > cnt);
     }
   }
+  document.getElementById('cabHandleType')?.addEventListener('change', () => {
+    const ht = document.getElementById('cabHandleType').value;
+    const fs = document.getElementById('cabFaceStyle').value;
+    const cat = document.getElementById('cabCategory').value;
+    document.getElementById('cabWoodRailWrap')?.classList.toggle('hidden', ht !== 'bevel_wood' || fs === 'glass');
+    if (cat === 'base' || cat === 'corner_l') {
+      const ch = parseInt(document.getElementById('cabH').value, 10) || 840;
+      const clg = parseInt(document.getElementById('cabLegH').value, 10) || 100;
+      const cstT = parseInt(document.getElementById('cabStoneThick').value, 10) || 0;
+      const cstL = cstT > 0 ? Math.max(0, parseInt(document.getElementById('cabStoneLip').value, 10) || 0) : 0;
+      if (ht === 'bevel_wood' && fs !== 'glass') {
+        document.getElementById('cabDoorH').value = Math.max(80, ch - clg - cstL - 25);
+      } else {
+        document.getElementById('cabDoorH').value = Math.max(80, ch - clg - 30);
+      }
+    }
+    renderCabinetPreview();
+  });
   document.getElementById('cabShelves').addEventListener('input', () => { updateShelfInputsVisibility(); renderCabinetPreview(); });
   document.getElementById('cabShelfMode').addEventListener('change', () => { updateShelfInputsVisibility(); renderCabinetPreview(); });
   document.getElementById('cabCutoutPos').addEventListener('change', (e) => {
@@ -6516,7 +8663,7 @@
       dtEl.value = '1-left';
     }
   });
-  ['cabName', 'cabCategory', 'cabW', 'cabD', 'cabH', 'cabBoardThick', 'cabDoorThick', 'cabLegH', 'cabLegStyle', 'cabStretcherH', 'cabStoneThick', 'cabStoneLip', 'cabHasTopTrim', 'cabTopTrimH', 'cabElevFromFloor', 'cabSidePanelSide', 'cabSidePanelType', 'cabSidePanelThick', 'cabSidePanelH', 'cabCutoutPos', 'cabCutoutW', 'cabCutoutD', 'cabCutoutH', 'cabFillerSide', 'cabFillerW', 'cabFillerH', 'cabCornerSide', 'cabCornerDoorW', 'cabCornerFillerW', 'cabAppMode', 'cabAppBotH', 'cabAppBotDoor', 'cabAppTopDoor', 'cabAppBotShelves', 'cabAppTopShelves', 'cabDoorH', 'cabShelves', 'cabSh1', 'cabSh2', 'cabSh3', 'cabSh4', 'cabSh5', 'cabDrw1', 'cabDrw2', 'cabDrw3', 'cabDoorType', 'cabFaceStyle', 'cabGlassFrameW', 'cabHoodFaceH'].forEach(id => {
+  ['cabName', 'cabCategory', 'cabW', 'cabD', 'cabH', 'cabBoardThick', 'cabDoorThick', 'cabLegH', 'cabLegStyle', 'cabStretcherH', 'cabStoneThick', 'cabStoneLip', 'cabHasTopTrim', 'cabTopTrimH', 'cabElevFromFloor', 'cabSidePanelSide', 'cabSidePanelType', 'cabSidePanelThick', 'cabSidePanelH', 'cabCutoutPos', 'cabCutoutW', 'cabCutoutD', 'cabCutoutH', 'cabFillerSide', 'cabFillerW', 'cabFillerH', 'cabCornerSide', 'cabCornerDoorW', 'cabCornerFillerW', 'cabAppMode', 'cabAppBotH', 'cabAppBotDoor', 'cabAppTopDoor', 'cabAppBotShelves', 'cabAppTopShelves', 'cabDoorH', 'cabShelves', 'cabSh1', 'cabSh2', 'cabSh3', 'cabSh4', 'cabSh5', 'cabDrw1', 'cabDrw2', 'cabDrw3', 'cabDoorType', 'cabFaceStyle', 'cabGlassFrameW', 'cabHandleType', 'cabHandleLen', 'cabWoodRailH', 'cabDrawerRailH', 'cabHoodFaceH'].forEach(id => {
     document.getElementById(id).addEventListener('input', renderCabinetPreview);
     document.getElementById(id).addEventListener('change', renderCabinetPreview);
   });
@@ -6560,6 +8707,7 @@
       appBotShelves: parseInt(document.getElementById('cabAppBotShelves').value, 10) || 0,
       appTopShelves: parseInt(document.getElementById('cabAppTopShelves').value, 10) || 0,
       doorH: parseInt(document.getElementById('cabDoorH').value, 10) || 710,
+      _customDoorH: true,
       shelves: parseInt(document.getElementById('cabShelves').value, 10) || 0,
       shelfMode: document.getElementById('cabShelfMode').value,
       shelfHeights: [1, 2, 3, 4, 5].map(i => parseInt(document.getElementById('cabSh' + i).value, 10) || (i * 400)),
@@ -6582,6 +8730,10 @@
       doorType: document.getElementById('cabDoorType').value,
       faceStyle: document.getElementById('cabFaceStyle').value,
       glassFrameW: Math.max(15, parseInt(document.getElementById('cabGlassFrameW')?.value, 10) || 45),
+      handleType: document.getElementById('cabHandleType')?.value || 'standard',
+      handleLen: document.getElementById('cabHandleLen')?.value || 'auto',
+      woodRailH: Math.max(25, parseInt(document.getElementById('cabWoodRailH')?.value, 10) || 74),
+      drawerRailH: Math.max(25, parseInt(document.getElementById('cabDrawerRailH')?.value, 10) || 60),
       isSharedCarcass: document.getElementById('cabSharedMode').checked,
       divThick: Math.max(10, parseInt(document.getElementById('cabDivThick').value, 10) || 20),
       bays: document.getElementById('cabSharedMode').checked ? modalSharedBays.map(b => ({ ...b })) : undefined
