@@ -1,9 +1,8 @@
 {
-  "appId": "vn.cadsurvey2d.app",
-  "appName": "CAD Survey 2D",
+  "appId": "com.cad2dnb.app",
+  "appName": "CAD 2D NB",
   "webDir": "www",
-  "bundledWebRuntime": false,
-  "android": {
-    "allowMixedContent": true
+  "server": {
+    "androidScheme": "https"
   }
 }
